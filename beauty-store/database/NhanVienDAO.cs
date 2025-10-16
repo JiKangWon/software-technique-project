@@ -1,161 +1,169 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.SqlClient;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Data.SqlClient;
 using beauty_store.model;
 
 namespace beauty_store.database
 {
     internal class NhanVienDAO
     {
+        // Load all NhanVien and map QuanLi via dictionary
         public static List<NhanVien> SelectAll()
         {
-            var list = new List<NhanVien>();
-            string sql = "SELECT NhanVienID, NgThue, Luong, QUANLIID FROM NhanVien";
+            var result = new List<NhanVien>();
+            // pre-load all users (NguoiDung) to map by ID
+            var allUsers = NguoiDungDAO.SelectAll(); // returns users with isDeleted=0
+            var userMap = new Dictionary<int, NguoiDung>();
+            foreach (var u in allUsers) userMap[u.NguoiDungID] = u;
 
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                using (var r = cmd.ExecuteReader())
+                string sql = "SELECT NhanVienID, NgThue, Luong, isActive, NgayNghiViec, quanLiID FROM NhanVien";
+                using (var cmd = new SqlCommand(sql, conn))
                 {
-                    int ordId = r.GetOrdinal("NhanVienID");
-                    int ordNgThue = r.GetOrdinal("NgThue");
-                    int ordLuong = r.GetOrdinal("Luong");
-                    int ordQL = r.GetOrdinal("QUANLIID");
-
-                    while (r.Read())
+                    conn.Open();
+                    using (var r = cmd.ExecuteReader())
                     {
-                        var nv = new NhanVien(
-                            r.GetInt32(ordId),
-                            r.IsDBNull(ordNgThue) ? DateTime.Now.Date : r.GetDateTime(ordNgThue),
-                            r.IsDBNull(ordLuong) ? 0m : r.GetDecimal(ordLuong),
-                            r.GetInt32(ordQL)
-                        );
-                        list.Add(nv);
+                        // temporary map NhanVienID -> NhanVien (without QuanLi yet)
+                        var nvMap = new Dictionary<int, NhanVien>();
+                        var pendingQuanLi = new List<(int nvId, int? qId)>();
+
+                        while (r.Read())
+                        {
+                            int id = r.GetInt32(r.GetOrdinal("NhanVienID"));
+                            if (!userMap.ContainsKey(id)) continue; // skip if user missing
+
+                            var nd = userMap[id];
+                            var nv = new NhanVien(
+                                nd,
+                                r.IsDBNull(r.GetOrdinal("NgThue")) ? (DateTime?)null : r.GetDateTime(r.GetOrdinal("NgThue")),
+                                r.IsDBNull(r.GetOrdinal("Luong")) ? 0m : r.GetDecimal(r.GetOrdinal("Luong")),
+                                r.IsDBNull(r.GetOrdinal("isActive")) ? true : Convert.ToBoolean(r.GetValue(r.GetOrdinal("isActive"))),
+                                r.IsDBNull(r.GetOrdinal("NgayNghiViec")) ? (DateTime?)null : r.GetDateTime(r.GetOrdinal("NgayNghiViec")),
+                                null // quanLi set later
+                            );
+                            nvMap[id] = nv;
+                            result.Add(nv);
+
+                            int? qid = r.IsDBNull(r.GetOrdinal("quanLiID")) ? (int?)null : r.GetInt32(r.GetOrdinal("quanLiID"));
+                            pendingQuanLi.Add((id, qid));
+                        }
+
+                        // second pass: assign QuanLi from nvMap
+                        foreach (var p in pendingQuanLi)
+                        {
+                            if (p.qId.HasValue && nvMap.ContainsKey(p.qId.Value) && nvMap.ContainsKey(p.nvId))
+                            {
+                                nvMap[p.nvId].QuanLi = nvMap[p.qId.Value];
+                            }
+                        }
                     }
                 }
             }
-            return list;
+            return result;
         }
-        public static List<NhanVien> SelectAllActive()
+
+        public static NhanVien SelectById(int nguoiDungId)
         {
-            var list = new List<NhanVien>();
-            string sql = "SELECT NhanVienID, NgThue, Luong, QUANLIID FROM NhanVien WHERE NhanVien.IsActive=1";
-
+            // nguoiDungId = NhanVienID
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                using (var r = cmd.ExecuteReader())
+                string sql = @"
+SELECT NhanVienID, NgThue, Luong, isActive, NgayNghiViec, quanLiID
+FROM NhanVien WHERE NhanVienID=@id";
+                using (var cmd = new SqlCommand(sql, conn))
                 {
-                    int ordId = r.GetOrdinal("NhanVienID");
-                    int ordNgThue = r.GetOrdinal("NgThue");
-                    int ordLuong = r.GetOrdinal("Luong");
-                    int ordQL = r.GetOrdinal("QUANLIID");
-
-                    while (r.Read())
+                    cmd.Parameters.AddWithValue("@id", nguoiDungId);
+                    conn.Open();
+                    using (var r = cmd.ExecuteReader())
                     {
-                        var nv = new NhanVien(
-                            r.GetInt32(ordId),
-                            r.IsDBNull(ordNgThue) ? DateTime.Now.Date : r.GetDateTime(ordNgThue),
-                            r.IsDBNull(ordLuong) ? 0m : r.GetDecimal(ordLuong),
-                            r.GetInt32(ordQL)
-                        );
-                        list.Add(nv);
+                        if (r.Read())
+                        {
+                            var nd = NguoiDungDAO.SelectById(nguoiDungId);
+                            if (nd == null) return null;
+                            var nv = new NhanVien(
+                                nd,
+                                r.IsDBNull(r.GetOrdinal("NgThue")) ? (DateTime?)null : r.GetDateTime(r.GetOrdinal("NgThue")),
+                                r.IsDBNull(r.GetOrdinal("Luong")) ? 0m : r.GetDecimal(r.GetOrdinal("Luong")),
+                                r.IsDBNull(r.GetOrdinal("isActive")) ? true : Convert.ToBoolean(r.GetValue(r.GetOrdinal("isActive"))),
+                                r.IsDBNull(r.GetOrdinal("NgayNghiViec")) ? (DateTime?)null : r.GetDateTime(r.GetOrdinal("NgayNghiViec")),
+                                null
+                            );
+
+                            int? qid = r.IsDBNull(r.GetOrdinal("quanLiID")) ? (int?)null : r.GetInt32(r.GetOrdinal("quanLiID"));
+                            if (qid.HasValue)
+                            {
+                                var qNd = SelectById(qid.Value);
+                                nv.QuanLi = qNd;
+                            }
+                            return nv;
+                        }
                     }
                 }
             }
-            return list;
+            return null;
         }
 
-        public static NhanVien SelectById(int id)
+        public static int Insert(NhanVien nv)
         {
-            NhanVien nv = null;
-            string sql = "SELECT NhanVienID, NgThue, Luong, QUANLIID, IsActive FROM NhanVien WHERE NhanVienID=@id";
+            if (nv == null) throw new ArgumentNullException(nameof(nv));
+            // nv.NguoiDung must exist with NguoiDungID
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@id", id);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                using (var r = cmd.ExecuteReader())
+                string sql = @"
+INSERT INTO NhanVien (NhanVienID, NgThue, Luong, isActive, NgayNghiViec, quanLiID)
+VALUES (@id, @ngthue, @luong, @active, @ngaynghiviec, @quanli);";
+                using (var cmd = new SqlCommand(sql, conn))
                 {
-                    if (r.Read())
-                    {
-                        int ordIsActive = r.GetOrdinal("IsActive");
-                        int ordQuanLi = r.GetOrdinal("QUANLIID");
-                        nv = new NhanVien(
-                            r.GetInt32(r.GetOrdinal("NhanVienID")),
-                            r.IsDBNull(r.GetOrdinal("NgThue")) ? DateTime.Now.Date : r.GetDateTime(r.GetOrdinal("NgThue")),
-                            r.IsDBNull(r.GetOrdinal("Luong")) ? 0m : r.GetDecimal(r.GetOrdinal("Luong")),
-                            r.IsDBNull(ordQuanLi) ? 0 : r.GetInt32(ordQuanLi),
-                            r.IsDBNull(ordIsActive) ? 0 : (r.GetBoolean(ordIsActive) ? 1 : 0)
-                        );
-                    }
+                    cmd.Parameters.AddWithValue("@id", nv.NguoiDung.NguoiDungID);
+                    cmd.Parameters.AddWithValue("@ngthue", (object)nv.NgThue ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@luong", nv.Luong);
+                    cmd.Parameters.AddWithValue("@active", nv.IsActive ? 1 : 0);
+                    cmd.Parameters.AddWithValue("@ngaynghiviec", (object)nv.NgayNghiViec ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@quanli", (object)nv.QuanLi?.NguoiDung?.NguoiDungID ?? DBNull.Value);
+
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
                 }
             }
-            return nv;
         }
 
-        public static int Insert(NhanVien item)
+        public static int Update(NhanVien nv)
         {
-            string sql = @"INSERT INTO NhanVien (NhanVienID, NgThue, Luong, QUANLIID) VALUES (@id, @ngThue, @luong, @QUANLIID)";
-            // Note: NhanVienID is PK that references NguoiDungID — caller should ensure NguoiDung exists and provide id.
+            if (nv == null) throw new ArgumentNullException(nameof(nv));
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@id", item.NhanVienID);
-                cmd.Parameters.AddWithValue("@ngThue", item.NgThue);
-                cmd.Parameters.AddWithValue("@luong", item.Luong);
-                cmd.Parameters.AddWithValue("@QUANLIID", item.QuanLiID);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = @"
+UPDATE NhanVien
+SET NgThue=@ngthue, Luong=@luong, isActive=@active, NgayNghiViec=@ngaynghiviec, quanLiID=@quanli
+WHERE NhanVienID = @id";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@ngthue", (object)nv.NgThue ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@luong", nv.Luong);
+                    cmd.Parameters.AddWithValue("@active", nv.IsActive ? 1 : 0);
+                    cmd.Parameters.AddWithValue("@ngaynghiviec", (object)nv.NgayNghiViec ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@quanli", (object)nv.QuanLi?.NguoiDung?.NguoiDungID ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@id", nv.NguoiDung.NguoiDungID);
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
+                }
             }
         }
 
-        public static int Insert(List<NhanVien> items)
+        public static int Delete(int nguoiDungId)
         {
-            int cnt = 0;
-            foreach (var it in items) cnt += Insert(it);
-            return cnt;
-        }
-
-        public static int Update(NhanVien item)
-        {
-            string sql = @"UPDATE NhanVien SET NgThue=@ngThue, Luong=@luong, IsActive=@isActive WHERE NhanVienID=@id";
+            // hard delete — nếu bạn dùng soft-delete ở NguoiDung thì nên set NguoiDung.isDeleted
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@ngThue", item.NgThue);
-                cmd.Parameters.AddWithValue("@luong", item.Luong);
-                cmd.Parameters.AddWithValue("@id", item.NhanVienID);
-                cmd.Parameters.AddWithValue("@isActive", item.IsActive);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
-            }
-        }
-
-        public static int Delete(NhanVien item) => Delete(item.NhanVienID);
-
-        public static int Delete(List<NhanVien> items)
-        {
-            int cnt = 0;
-            foreach (var it in items) cnt += Delete(it.NhanVienID);
-            return cnt;
-        }
-
-        public static int Delete(int id)
-        {
-            string sql = "DELETE FROM NhanVien WHERE NhanVienID=@id";
-            using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
-            {
-                cmd.Parameters.AddWithValue("@id", id);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = "DELETE FROM NhanVien WHERE NhanVienID = @id";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", nguoiDungId);
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
+                }
             }
         }
         public static int Offboard(int nhanVienID, string lyDo)
@@ -171,7 +179,5 @@ namespace beauty_store.database
                 return cmd.ExecuteNonQuery(); // trả về số dòng bị ảnh hưởng
             }
         }
-
-
     }
 }

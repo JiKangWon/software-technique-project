@@ -46,8 +46,8 @@
             this.lblSalary = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.lblHiredDate = new System.Windows.Forms.Label();
-            this.btnSoftDel = new Guna.UI2.WinForms.Guna2Button();
-            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
+            this.btnOffboard = new Guna.UI2.WinForms.Guna2Button();
+            this.btnEdit = new Guna.UI2.WinForms.Guna2Button();
             ((System.ComponentModel.ISupportInitialize)(this.guna2CirclePictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -219,6 +219,7 @@
             this.lblSalary.Size = new System.Drawing.Size(298, 55);
             this.lblSalary.TabIndex = 0;
             this.lblSalary.Text = "Tài khoản";
+            this.lblSalary.Click += new System.EventHandler(this.lblSalary_Click);
             // 
             // label12
             // 
@@ -243,45 +244,45 @@
             this.lblHiredDate.Text = "Tài khoản";
             this.lblHiredDate.Click += new System.EventHandler(this.lblHiredDate_Click);
             // 
-            // btnSoftDel
+            // btnOffboard
             // 
-            this.btnSoftDel.BorderRadius = 12;
-            this.btnSoftDel.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnSoftDel.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnSoftDel.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnSoftDel.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnSoftDel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSoftDel.ForeColor = System.Drawing.Color.White;
-            this.btnSoftDel.Location = new System.Drawing.Point(978, 15);
-            this.btnSoftDel.Name = "btnSoftDel";
-            this.btnSoftDel.Size = new System.Drawing.Size(100, 100);
-            this.btnSoftDel.TabIndex = 12;
-            this.btnSoftDel.Text = "Thôi Việc";
-            this.btnSoftDel.Click += new System.EventHandler(this.btnSoftDel_Click_1);
+            this.btnOffboard.BorderRadius = 12;
+            this.btnOffboard.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnOffboard.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnOffboard.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnOffboard.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnOffboard.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOffboard.ForeColor = System.Drawing.Color.White;
+            this.btnOffboard.Location = new System.Drawing.Point(978, 15);
+            this.btnOffboard.Name = "btnOffboard";
+            this.btnOffboard.Size = new System.Drawing.Size(100, 100);
+            this.btnOffboard.TabIndex = 12;
+            this.btnOffboard.Text = "Thôi Việc";
+            this.btnOffboard.Click += new System.EventHandler(this.btnSoftDel_Click_1);
             // 
-            // guna2Button1
+            // btnEdit
             // 
-            this.guna2Button1.BorderRadius = 12;
-            this.guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.guna2Button1.ForeColor = System.Drawing.Color.White;
-            this.guna2Button1.Location = new System.Drawing.Point(978, 121);
-            this.guna2Button1.Name = "guna2Button1";
-            this.guna2Button1.Size = new System.Drawing.Size(100, 100);
-            this.guna2Button1.TabIndex = 12;
-            this.guna2Button1.Text = "Sửa";
-            this.guna2Button1.Click += new System.EventHandler(this.guna2Button1_Click);
+            this.btnEdit.BorderRadius = 12;
+            this.btnEdit.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnEdit.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnEdit.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnEdit.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnEdit.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEdit.ForeColor = System.Drawing.Color.White;
+            this.btnEdit.Location = new System.Drawing.Point(978, 121);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(100, 100);
+            this.btnEdit.TabIndex = 12;
+            this.btnEdit.Text = "Sửa";
+            this.btnEdit.Click += new System.EventHandler(this.guna2Button1_Click);
             // 
             // NhanVienRow
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.guna2Button1);
-            this.Controls.Add(this.btnSoftDel);
+            this.Controls.Add(this.btnEdit);
+            this.Controls.Add(this.btnOffboard);
             this.Controls.Add(this.guna2VSeparator1);
             this.Controls.Add(this.guna2CirclePictureBox1);
             this.Controls.Add(this.lblHiredDate);
@@ -327,7 +328,7 @@
         private System.Windows.Forms.Label lblSalary;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label lblHiredDate;
-        private Guna.UI2.WinForms.Guna2Button btnSoftDel;
-        private Guna.UI2.WinForms.Guna2Button guna2Button1;
+        private Guna.UI2.WinForms.Guna2Button btnOffboard;
+        private Guna.UI2.WinForms.Guna2Button btnEdit;
     }
 }

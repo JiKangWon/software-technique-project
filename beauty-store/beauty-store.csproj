@@ -62,10 +62,10 @@
     <Compile Include="database\NguoiDungDAO.cs" />
     <Compile Include="database\NhaCungCapDAO.cs" />
     <Compile Include="database\NhanVienDAO.cs" />
-    <Compile Include="database\NhanVienJoinDAO.cs" />
     <Compile Include="database\PhieuNhapHangDAO.cs" />
-    <Compile Include="model\NhanVienJoin.cs" />
+    <Compile Include="model\GiamGia.cs" />
     <Compile Include="Style\Style.cs" />
+    <Compile Include="util\Encryption.cs" />
     <Compile Include="ViewQuanLiNguoiDung\DangNhap.cs">
       <SubType>Form</SubType>
     </Compile>

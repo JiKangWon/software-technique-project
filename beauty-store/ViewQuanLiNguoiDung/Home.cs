@@ -15,45 +15,46 @@ namespace beauty_store
 {
     public partial class Home : Form
     {
-        private NguoiDung quanLi;
-        private NhanVien nhanVien;
+        private NhanVien quanLi;
         private DangNhap dangNhap;
+        public Home(NhanVien quanLi, DangNhap dangNhap)
+        {
+            this.quanLi = quanLi;
+            this.dangNhap = dangNhap;
+            InitializeComponent();
+            showEmployeeList();
+            FillData();
+        }
         public Home()
         {
-            quanLi = NguoiDungDAO.selectById(1); 
-            this.nhanVien = NhanVienDAO.SelectById(quanLi.NguoiDungID);
+            quanLi = NhanVienDAO.SelectById(1); 
             InitializeComponent();
             showEmployeeList();
             FillData();
         }
-        public Home(NguoiDung quanLi)
-        {
-            this.quanLi = quanLi;
-            this.nhanVien = NhanVienDAO.SelectById(quanLi.NguoiDungID);
-            InitializeComponent();
-            showEmployeeList();
-            FillData();
 
+        public Home(DangNhap dangNhap)
+        {
+            this.quanLi = NhanVienDAO.SelectById(1);
+            this.dangNhap = dangNhap;
+            InitializeComponent();
+            showEmployeeList();
+            FillData();
         }
+
         public Home(NguoiDung quanLi, DangNhap dangNhap)
         {
-            this.quanLi = quanLi;
-            this.nhanVien = NhanVienDAO.SelectById(quanLi.NguoiDungID);
+            this.quanLi = NhanVienDAO.SelectById(quanLi.NguoiDungID);
             this.dangNhap = dangNhap;
             InitializeComponent();
             showEmployeeList();
             FillData();
 
         }
-        public NguoiDung QuanLi
+        public NhanVien QuanLi
         {
             get { return quanLi; }
             set { this.quanLi = value; }
-        }
-        public NhanVien NhanVien
-        {
-            get { return nhanVien; }
-            set { this.nhanVien= value; }
         }
         public Guna.UI2.WinForms.Guna2Panel PanelComponent
         {
@@ -82,7 +83,7 @@ namespace beauty_store
         }
         public void FillData() 
         {
-            this.label2.Text = this.quanLi.HoTen;
+            this.label2.Text = this.quanLi.NguoiDung.HoTen;
         }
         public void ThemNhanVien()
         {
@@ -108,11 +109,9 @@ namespace beauty_store
             DoiThongTin(this.quanLi);
         }
 
-        private void DoiThongTin(NguoiDung nd)
+        private void DoiThongTin(NhanVien nd)
         {
-            NhanVien nv = NhanVienDAO.SelectById(nd.NguoiDungID);
-            NhanVienJoin nhanVienJoin = new NhanVienJoin(nd, nv);
-            SuaThongTinNhanVien suaThongTinNhanVien = new SuaThongTinNhanVien(nhanVienJoin, this);
+            SuaThongTinNhanVien suaThongTinNhanVien = new SuaThongTinNhanVien(quanLi, this);
             EmptyData();
             setBorderRadius(suaThongTinNhanVien);
             suaThongTinNhanVien.Dock = DockStyle.Fill;
@@ -128,10 +127,10 @@ namespace beauty_store
         {
             DoiMatKhau(quanLi);
         }
-        public void DoiMatKhau(NguoiDung nd)
+        public void DoiMatKhau(NhanVien nhanVien)
         {
             EmptyData();
-            DoiMatKhau doiMatKhau = new DoiMatKhau(quanLi, this);
+            DoiMatKhau doiMatKhau = new DoiMatKhau(nhanVien, this);
             setBorderRadius(doiMatKhau);
             doiMatKhau.Dock = DockStyle.Fill;
             this.pnlComponent.Controls.Add(doiMatKhau);

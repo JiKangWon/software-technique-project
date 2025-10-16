@@ -14,29 +14,20 @@ namespace beauty_store.ViewQuanLiNguoiDung
 {
     public partial class SuaThongTinNhanVien : UserControl
     {
-        private NhanVienJoin nhanVien;
+        private NhanVien nhanVien;
         private Home home;
-        public SuaThongTinNhanVien()
-        {
-            InitializeComponent();
-            cbbGender.Items.Add("M");
-            cbbGender.Items.Add("F");
-            ShowThongTin();
-            InitializeStyle();
-        }
-        public SuaThongTinNhanVien(NhanVienJoin nhanVien)
-        {
-            this.nhanVien = nhanVien;
-            InitializeComponent();
-            cbbGender.Items.Add("M");
-            cbbGender.Items.Add("F");
-            ShowThongTin();
-            InitializeStyle();
-        }
-        public SuaThongTinNhanVien(NhanVienJoin nhanVien, Home home)
+        public SuaThongTinNhanVien(NhanVien nhanVien, Home home)
         {
             this.home = home;
             this.nhanVien = nhanVien;
+            InitializeComponent();
+            cbbGender.Items.Add("M");
+            cbbGender.Items.Add("F");
+            ShowThongTin();
+            InitializeStyle();
+        }
+        public SuaThongTinNhanVien()
+        {
             InitializeComponent();
             cbbGender.Items.Add("M");
             cbbGender.Items.Add("F");
@@ -59,7 +50,7 @@ namespace beauty_store.ViewQuanLiNguoiDung
             Style.Style.LocationCenterWidth(this, txtSal);
             Style.Style.LocationCenterWidth(this, cbbGender);
             Style.Style.LocationCenterWidth(this, dtpBrd);
-            if (nhanVien.QuanLiID == 0)
+            if (nhanVien.QuanLi == null)
             {
                 this.txtSal.Enabled = false;
             }
@@ -72,11 +63,11 @@ namespace beauty_store.ViewQuanLiNguoiDung
         }
         private void ShowThongTin()
         {
-            txtName.Text = nhanVien.HoTen;
-            cbbGender.SelectedItem = nhanVien.GioiTinh.ToString();
-            dtpBrd.Value = nhanVien.NgSinh;
-            txtAddress.Text = nhanVien.DiaChi;
-            txtPnb.Text = nhanVien.SDT;
+            txtName.Text = nhanVien.NguoiDung.HoTen;
+            cbbGender.SelectedItem = nhanVien.NguoiDung.GioiTinh.ToString();
+            dtpBrd.Value = nhanVien.NguoiDung.NgSinh;
+            txtAddress.Text = nhanVien.NguoiDung.DiaChi;
+            txtPnb.Text = nhanVien.NguoiDung.SDT;
             txtSal.Text = nhanVien.Luong.ToString();
         }
 
@@ -97,17 +88,15 @@ namespace beauty_store.ViewQuanLiNguoiDung
             // TODO: validation
 
             // Update
-            nhanVien.HoTen = name;
-            nhanVien.GioiTinh = gender;
-            nhanVien.NgSinh = brd;
-            nhanVien.DiaChi = address;
-            nhanVien.SDT = phone;
+            nhanVien.NguoiDung.HoTen = name;
+            nhanVien.NguoiDung.GioiTinh = gender;
+            nhanVien.NguoiDung.NgSinh = brd;
+            nhanVien.NguoiDung.DiaChi = address;
+            nhanVien.NguoiDung.SDT = phone;
             nhanVien.Luong = luong;
 
-            NguoiDung nd = new NguoiDung(nhanVien);
-            NhanVien nv = new NhanVien(nhanVien);
-            NguoiDungDAO.updateWithoutPassword(nd);
-            NhanVienDAO.Update(nv);
+            NguoiDungDAO.Update(nhanVien.NguoiDung);
+            NhanVienDAO.Update(nhanVien);
 
             MessageBox.Show("Sửa thông tin nhân viên thành công");
             this.home.showEmployeeList();

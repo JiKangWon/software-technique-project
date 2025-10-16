@@ -6,37 +6,30 @@ using System.Threading.Tasks;
 
 namespace beauty_store.model
 {
-    internal class KhachHang
+    public class KhachHang
     {
-        private int khachHangId;        // PK (chung với NguoiDung)
-        private string hangThanhVien;  // VARCHAR NULL
-        private int diemTichLuy;        // NOT NULL
+        private NguoiDung nguoiDung;
+        private string hangThanhVien;
+        private int diemTichLuy;
 
         public KhachHang()
         {
-            khachHangId = 0;
-            hangThanhVien = null;
-            diemTichLuy = 0;
+            this.nguoiDung = null;
+            this.hangThanhVien = null;
+            this.diemTichLuy = 0;
         }
 
-        public KhachHang(string hangThanhVien, int diemTichLuy)
+        public KhachHang(NguoiDung nguoiDung, string hangThanhVien = null, int diemTichLuy = 0)
         {
-            khachHangId = 0;
+            this.NguoiDung = nguoiDung ?? throw new ArgumentNullException(nameof(nguoiDung));
             this.hangThanhVien = hangThanhVien;
-            this.diemTichLuy = diemTichLuy;
+            this.DiemTichLuy = diemTichLuy;
         }
 
-        public KhachHang(int khachHangId, string hangThanhVien, int diemTichLuy)
+        public NguoiDung NguoiDung
         {
-            this.khachHangId = khachHangId;
-            this.hangThanhVien = hangThanhVien;
-            this.diemTichLuy = diemTichLuy;
-        }
-
-        public int KhachHangID
-        {
-            get => khachHangId;
-            set => khachHangId = value;
+            get => nguoiDung;
+            set => nguoiDung = value ?? throw new ArgumentNullException(nameof(NguoiDung));
         }
 
         public string HangThanhVien
@@ -48,10 +41,16 @@ namespace beauty_store.model
         public int DiemTichLuy
         {
             get => diemTichLuy;
-            set => diemTichLuy = value;
+            set
+            {
+                if (value < 0) throw new ArgumentException("DiemTichLuy không thể âm.");
+                diemTichLuy = value;
+            }
         }
 
-        public override string ToString() => $"KhachHangID={KhachHangID}, Hang={HangThanhVien}, Diem={DiemTichLuy}";
+        public override string ToString()
+        {
+            return $"KhachHang(User={NguoiDung?.TK ?? "null"}, DiemTichLuy={DiemTichLuy})";
+        }
     }
-
 }

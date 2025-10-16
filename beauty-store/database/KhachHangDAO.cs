@@ -1,10 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using beauty_store.model;
 
 namespace beauty_store.database
@@ -14,105 +10,104 @@ namespace beauty_store.database
         public static List<KhachHang> SelectAll()
         {
             var list = new List<KhachHang>();
-            string sql = "SELECT KhachHangID, HangThanhVien, DiemTichLuy FROM KhachHang";
+            var users = NguoiDungDAO.SelectAll();
+            var map = new Dictionary<int, NguoiDung>();
+            foreach (var u in users) map[u.NguoiDungID] = u;
 
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                using (var r = cmd.ExecuteReader())
+                string sql = "SELECT KhachHangID, HangThanhVien, DiemTichLuy FROM KhachHang";
+                using (var cmd = new SqlCommand(sql, conn))
                 {
-                    while (r.Read())
+                    conn.Open();
+                    using (var r = cmd.ExecuteReader())
                     {
-                        var kh = new KhachHang(
-                            r.GetInt32(r.GetOrdinal("KhachHangID")),
-                            r.IsDBNull(r.GetOrdinal("HangThanhVien")) ? null : r.GetString(r.GetOrdinal("HangThanhVien")),
-                            r.IsDBNull(r.GetOrdinal("DiemTichLuy")) ? 0 : r.GetInt32(r.GetOrdinal("DiemTichLuy"))
-                        );
-                        list.Add(kh);
+                        while (r.Read())
+                        {
+                            int id = r.GetInt32(0);
+                            if (!map.ContainsKey(id)) continue;
+                            var kh = new KhachHang(map[id],
+                                r.IsDBNull(1) ? null : r.GetString(1),
+                                r.IsDBNull(2) ? 0 : r.GetInt32(2));
+                            list.Add(kh);
+                        }
                     }
                 }
             }
             return list;
         }
 
-        public static KhachHang SelectById(int id)
+        public static KhachHang SelectById(int nguoiDungId)
         {
-            KhachHang kh = null;
-            string sql = "SELECT KhachHangID, HangThanhVien, DiemTichLuy FROM KhachHang WHERE KhachHangID=@id";
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@id", id);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                using (var r = cmd.ExecuteReader())
+                string sql = "SELECT KhachHangID, HangThanhVien, DiemTichLuy FROM KhachHang WHERE KhachHangID = @id";
+                using (var cmd = new SqlCommand(sql, conn))
                 {
-                    if (r.Read())
+                    cmd.Parameters.AddWithValue("@id", nguoiDungId);
+                    conn.Open();
+                    using (var r = cmd.ExecuteReader())
                     {
-                        kh = new KhachHang(
-                            r.GetInt32(r.GetOrdinal("KhachHangID")),
-                            r.IsDBNull(r.GetOrdinal("HangThanhVien")) ? null : r.GetString(r.GetOrdinal("HangThanhVien")),
-                            r.IsDBNull(r.GetOrdinal("DiemTichLuy")) ? 0 : r.GetInt32(r.GetOrdinal("DiemTichLuy"))
-                        );
+                        if (r.Read())
+                        {
+                            var nd = NguoiDungDAO.SelectById(nguoiDungId);
+                            if (nd == null) return null;
+                            return new KhachHang(nd,
+                                r.IsDBNull(1) ? null : r.GetString(1),
+                                r.IsDBNull(2) ? 0 : r.GetInt32(2));
+                        }
                     }
                 }
             }
-            return kh;
+            return null;
         }
 
-        public static int Insert(KhachHang item)
+        public static int Insert(KhachHang kh)
         {
-            string sql = "INSERT INTO KhachHang (KhachHangID, HangThanhVien, DiemTichLuy) VALUES (@id, @hang, @diem)";
+            if (kh == null) throw new ArgumentNullException(nameof(kh));
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@id", item.KhachHangID);
-                cmd.Parameters.AddWithValue("@hang", (object)item.HangThanhVien ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@diem", item.DiemTichLuy);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = @"INSERT INTO KhachHang (KhachHangID, HangThanhVien, DiemTichLuy)
+                               VALUES (@id, @hang, @diem)";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", kh.NguoiDung.NguoiDungID);
+                    cmd.Parameters.AddWithValue("@hang", (object)kh.HangThanhVien ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@diem", kh.DiemTichLuy);
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
+                }
             }
         }
 
-        public static int Insert(List<KhachHang> items)
+        public static int Update(KhachHang kh)
         {
-            int cnt = 0;
-            foreach (var it in items) cnt += Insert(it);
-            return cnt;
-        }
-
-        public static int Update(KhachHang item)
-        {
-            string sql = "UPDATE KhachHang SET HangThanhVien=@hang, DiemTichLuy=@diem WHERE KhachHangID=@id";
+            if (kh == null) throw new ArgumentNullException(nameof(kh));
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@hang", (object)item.HangThanhVien ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@diem", item.DiemTichLuy);
-                cmd.Parameters.AddWithValue("@id", item.KhachHangID);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = @"UPDATE KhachHang SET HangThanhVien=@hang, DiemTichLuy=@diem WHERE KhachHangID=@id";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@hang", (object)kh.HangThanhVien ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@diem", kh.DiemTichLuy);
+                    cmd.Parameters.AddWithValue("@id", kh.NguoiDung.NguoiDungID);
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
+                }
             }
         }
 
-        public static int Delete(KhachHang item) => Delete(item.KhachHangID);
-
-        public static int Delete(List<KhachHang> items)
+        public static int Delete(int nguoiDungId)
         {
-            int cnt = 0;
-            foreach (var it in items) cnt += Delete(it.KhachHangID);
-            return cnt;
-        }
-
-        public static int Delete(int id)
-        {
-            string sql = "DELETE FROM KhachHang WHERE KhachHangID=@id";
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@id", id);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = "DELETE FROM KhachHang WHERE KhachHangID = @id";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", nguoiDungId);
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
+                }
             }
         }
     }

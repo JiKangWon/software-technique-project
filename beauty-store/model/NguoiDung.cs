@@ -12,13 +12,16 @@ namespace beauty_store.model
     {
         private int nguoiDungId;
         private string hoTen;
-        private char? gioiTinh;       
-        private DateTime ngSinh;  
-        private string diaChi;      
-        private string sdt;        
-        private string tk;         
+        private char? gioiTinh;
+        private DateTime ngSinh;
+        private string diaChi;
+        private string sdt;
+        private string email;
+        private string tk;
         private byte[] mk;
+        private bool isDeleted;
 
+        // Default constructor
         public NguoiDung()
         {
             this.nguoiDungId = 0;
@@ -27,10 +30,13 @@ namespace beauty_store.model
             this.ngSinh = DateTime.Now;
             this.diaChi = null;
             this.sdt = null;
+            this.email = null;
             this.tk = string.Empty;
             this.mk = Array.Empty<byte>();
+            this.isDeleted = false;
         }
 
+        // Constructor tối giản (tên, username, mật khẩu)
         public NguoiDung(string hoTen, string tk, byte[] mk)
         {
             this.nguoiDungId = 0;
@@ -39,45 +45,36 @@ namespace beauty_store.model
             this.ngSinh = DateTime.Now;
             this.diaChi = null;
             this.sdt = null;
+            this.email = null;
             this.tk = tk ?? throw new ArgumentNullException(nameof(tk));
             this.mk = mk ?? throw new ArgumentNullException(nameof(mk));
+            this.isDeleted = false;
         }
 
+        // Full constructor có ID
         public NguoiDung(int nguoiDungId, string hoTen, char? gioiTinh, DateTime ngSinh,
-                         string diaChi, string sdt, string tk, byte[] mk)
+                         string diaChi, string sdt, string email, string tk, byte[] mk, bool isDeleted = false)
         {
             this.nguoiDungId = nguoiDungId;
             this.hoTen = hoTen ?? throw new ArgumentNullException(nameof(hoTen));
-            this.gioiTinh = gioiTinh;
+            this.GioiTinh = gioiTinh; // dùng property để tận dụng validation
             this.ngSinh = ngSinh;
             this.diaChi = diaChi;
             this.sdt = sdt;
+            this.email = email;
             this.tk = tk ?? throw new ArgumentNullException(nameof(tk));
             this.mk = mk ?? throw new ArgumentNullException(nameof(mk));
-        }
-        public NguoiDung( string hoTen, char? gioiTinh, DateTime ngSinh,
-                         string diaChi, string sdt, string tk, byte[] mk)
-        {
-            this.nguoiDungId = 0;
-            this.hoTen = hoTen ?? throw new ArgumentNullException(nameof(hoTen));
-            this.gioiTinh = gioiTinh;
-            this.ngSinh = ngSinh;
-            this.diaChi = diaChi;
-            this.sdt = sdt;
-            this.tk = tk ?? throw new ArgumentNullException(nameof(tk));
-            this.mk = mk ?? throw new ArgumentNullException(nameof(mk));
-        }
-        public NguoiDung(NhanVienJoin nhanVienJoin)
-        {
-            this.nguoiDungId = nhanVienJoin.NhanVienID;
-            this.hoTen = nhanVienJoin.HoTen;
-            this.gioiTinh = nhanVienJoin.GioiTinh;
-            this.ngSinh = nhanVienJoin.NgSinh;
-            this.diaChi = nhanVienJoin.DiaChi;
-            this.sdt = nhanVienJoin.SDT;
-            this.tk = nhanVienJoin.Username;
+            this.isDeleted = isDeleted;
         }
 
+        // Full constructor không ID (dùng khi tạo mới)
+        public NguoiDung(string hoTen, char? gioiTinh, DateTime ngSinh,
+                         string diaChi, string sdt, string email, string tk, byte[] mk)
+            : this(0, hoTen, gioiTinh, ngSinh, diaChi, sdt, email, tk, mk, false)
+        {
+        }
+
+        // Hash mật khẩu bằng SHA256
         public static byte[] HashPassword(string password)
         {
             if (string.IsNullOrEmpty(password))
@@ -88,7 +85,6 @@ namespace beauty_store.model
                 return sha.ComputeHash(Encoding.UTF8.GetBytes(password));
             }
         }
-
 
         // Properties
         public int NguoiDungID
@@ -118,7 +114,6 @@ namespace beauty_store.model
             }
         }
 
-        // NgSinh nullable
         public DateTime NgSinh
         {
             get => ngSinh;
@@ -137,23 +132,34 @@ namespace beauty_store.model
             set => sdt = value;
         }
 
+        public string Email
+        {
+            get => email;
+            set => email = value;
+        }
+
         public string TK
         {
             get => tk;
             set => tk = value ?? throw new ArgumentNullException(nameof(TK));
         }
 
-        // MK là byte[] (varbinary)
         public byte[] MK
         {
             get => mk;
             set => mk = value ?? throw new ArgumentNullException(nameof(MK));
         }
 
+        public bool IsDeleted
+        {
+            get => isDeleted;
+            set => isDeleted = value;
+        }
+
         // Tiện ích: hiển thị thông tin tóm tắt
         public override string ToString()
         {
-            return $"NguoiDungID={NguoiDungID}, HoTen={HoTen}, TK={TK}";
+            return $"NguoiDungID={NguoiDungID}, HoTen={HoTen}, TK={TK}, Email={Email}, IsDeleted={IsDeleted}";
         }
     }
 }

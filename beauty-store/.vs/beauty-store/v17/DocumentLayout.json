@@ -3,92 +3,24 @@
   "WorkspaceRootPath": "C:\\src\\project\\software-technique\\beauty-store\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|c:\\src\\project\\software-technique\\beauty-store\\model\\nhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\nhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\nhanviendao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\nhanviendao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\danhsachnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\danhsachnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\dangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\dangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\nhanvienrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\nhanvienrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\themnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\themnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\themnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\themnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\style\\style.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:style\\style.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\hangnhapdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\hangnhapdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\hoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\hoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\khachhangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\khachhangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\dangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\dangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\nguoidungdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\nguoidungdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\daoconnection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\daoconnection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\cthddao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\cthddao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\danhsachnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\danhsachnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|c:\\src\\project\\software-technique\\beauty-store\\util\\encryption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:util\\encryption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\nhanvienrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\nhanvienrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\nhanvienrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\nhanvienrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\nhanvienjoindao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\nhanvienjoindao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\dangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\dangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\danhsachnhanvien.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\danhsachnhanvien.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\themnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\themnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\suathongtinnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -105,6 +37,130 @@
     {
       "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\doimatkhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\doimatkhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|c:\\src\\project\\software-technique\\beauty-store\\database\\nguoidungdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\nguoidungdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|c:\\src\\project\\software-technique\\beauty-store\\model\\nguoidung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\nguoidung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\dangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\dangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|c:\\src\\project\\software-technique\\beauty-store\\model\\nhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\nhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\nhanviendao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\nhanviendao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\phieunhaphangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\phieunhaphangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\hangnhapdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\hangnhapdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\hoadondao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\hoadondao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\hanghoadao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\hanghoadao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\daoconnection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\daoconnection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\themnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\themnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\danhsachnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\danhsachnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\danhsachnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\danhsachnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\loaihangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\loaihangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\khachhangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\khachhangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\cthddao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\cthddao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\nhacungcapdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\nhacungcapdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\nhacungcap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\nhacungcap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\hanghoa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\hanghoa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|c:\\src\\project\\software-technique\\beauty-store\\model\\giamgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\giamgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\cthd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\cthd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\phieunhaphang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\phieunhaphang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\loaihang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\loaihang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\hoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\hoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\hangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\hangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\style\\style.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:style\\style.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\danhsachnhanvien.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\danhsachnhanvien.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\dangnhap.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -139,56 +195,8 @@
       "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\doimatkhau.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\phieunhaphang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\phieunhaphang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\nhacungcap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\nhacungcap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\phieunhaphangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\phieunhaphangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\loaihangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\loaihangdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\hanghoadao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\hanghoadao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\viewquanlinguoidung\\home.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
       "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:viewquanlinguoidung\\home.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\hoadondao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\hoadondao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\database\\nhacungcapdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:database\\nhacungcapdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\cthd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\cthd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\hangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\hangnhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\hanghoa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\hanghoa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|C:\\src\\project\\software-technique\\beauty-store\\model\\loaihang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4B430985-891E-4C81-9B8E-BBE375DF3F5C}|beauty-store.csproj|solutionrelative:model\\loaihang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -198,7 +206,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -206,49 +214,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "NhanVien.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\NhanVien.cs",
-              "RelativeDocumentMoniker": "model\\NhanVien.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\NhanVien.cs",
-              "RelativeToolTip": "model\\NhanVien.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-16T11:17:38.048Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "NhanVienRow.cs [Design]",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\NhanVienRow.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\NhanVienRow.cs",
-              "ToolTip": "C:\\src\\project\\23110188_NguyenChiCuong\\beauty-store\\ViewQuanLiNguoiDung\\NhanVienRow.cs [Design]",
-              "RelativeToolTip": "..\\..\\23110188_NguyenChiCuong\\beauty-store\\ViewQuanLiNguoiDung\\NhanVienRow.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T10:28:02.06Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "DanhSachNhanVien.cs [Design]",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
-              "ToolTip": "C:\\src\\project\\23110188_NguyenChiCuong\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.cs [Design]",
-              "RelativeToolTip": "..\\..\\23110188_NguyenChiCuong\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T04:50:28.068Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "ThemNhanVien.cs [Design]",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\ThemNhanVien.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\ThemNhanVien.cs",
-              "ToolTip": "C:\\src\\project\\23110188_NguyenChiCuong\\beauty-store\\ViewQuanLiNguoiDung\\ThemNhanVien.cs [Design]",
-              "RelativeToolTip": "..\\..\\23110188_NguyenChiCuong\\beauty-store\\ViewQuanLiNguoiDung\\ThemNhanVien.cs [Design]",
+              "Title": "SuaThongTinNhanVien.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAiwDYAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T08:44:46.898Z"
+              "WhenOpened": "2025-09-23T12:42:36.431Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -256,38 +231,477 @@
               "Title": "DangNhap.cs [Design]",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.cs",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DangNhap.cs",
-              "ToolTip": "C:\\src\\project\\23110188_NguyenChiCuong\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.cs [Design]",
-              "RelativeToolTip": "..\\..\\23110188_NguyenChiCuong\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.cs [Design]",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.cs [Design]",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\DangNhap.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-24T02:02:42.194Z"
+              "WhenOpened": "2025-09-24T02:02:42.194Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "NhanVienRow.cs [Design]",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\NhanVienRow.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\NhanVienRow.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\NhanVienRow.cs [Design]",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\NhanVienRow.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-23T10:28:02.06Z",
+              "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "NhanVienRow.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\NhanVienRow.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\NhanVienRow.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\NhanVienRow.cs",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\NhanVienRow.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-23T10:29:15.872Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Encryption.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\util\\Encryption.cs",
+              "RelativeDocumentMoniker": "util\\Encryption.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\util\\Encryption.cs",
+              "RelativeToolTip": "util\\Encryption.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T13:30:07.716Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ThemNhanVien.cs [Design]",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\ThemNhanVien.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\ThemNhanVien.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\ThemNhanVien.cs [Design]",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\ThemNhanVien.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-23T08:44:46.898Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "SuaThongTinNhanVien.cs [Design]",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs [Design]",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-23T08:45:45.495Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DoiMatKhau.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DoiMatKhau.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DoiMatKhau.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DoiMatKhau.cs",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\DoiMatKhau.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAuwDgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-24T02:53:05.049Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DoiMatKhau.cs [Design]",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DoiMatKhau.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DoiMatKhau.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DoiMatKhau.cs [Design]",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\DoiMatKhau.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-24T02:51:15.78Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Home.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\Home.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\Home.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\Home.cs",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\Home.cs",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAlwIwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T12:33:53.961Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Home.cs [Design]",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\Home.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\Home.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\Home.cs [Design]",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\Home.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T09:33:21.175Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAtwBcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T11:18:10.692Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "DangNhap.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DangNhap.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.cs",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\DangNhap.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAAACcAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-24T02:05:12.033Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "NguoiDungDAO.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\NguoiDungDAO.cs",
+              "RelativeDocumentMoniker": "database\\NguoiDungDAO.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\NguoiDungDAO.cs",
+              "RelativeToolTip": "database\\NguoiDungDAO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T13:53:58.794Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "NguoiDung.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\NguoiDung.cs",
+              "RelativeDocumentMoniker": "model\\NguoiDung.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\NguoiDung.cs",
+              "RelativeToolTip": "model\\NguoiDung.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAAwE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T13:29:02.72Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "NhanVien.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\NhanVien.cs",
+              "RelativeDocumentMoniker": "model\\NhanVien.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\NhanVien.cs",
+              "RelativeToolTip": "model\\NhanVien.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T13:28:56.17Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "PhieuNhapHangDAO.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\PhieuNhapHangDAO.cs",
+              "RelativeDocumentMoniker": "database\\PhieuNhapHangDAO.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\PhieuNhapHangDAO.cs",
+              "RelativeToolTip": "database\\PhieuNhapHangDAO.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwCsAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T11:13:08.249Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "HoaDonDAO.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\HoaDonDAO.cs",
+              "RelativeDocumentMoniker": "database\\HoaDonDAO.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\HoaDonDAO.cs",
+              "RelativeToolTip": "database\\HoaDonDAO.cs",
+              "ViewState": "AgIAAA0BAAAAAAAAAAAowDEBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T11:15:09.015Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "HangHoaDAO.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\HangHoaDAO.cs",
+              "RelativeDocumentMoniker": "database\\HangHoaDAO.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\HangHoaDAO.cs",
+              "RelativeToolTip": "database\\HangHoaDAO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T11:11:26.365Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DAOConnection.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\DAOConnection.cs",
+              "RelativeDocumentMoniker": "database\\DAOConnection.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\DAOConnection.cs",
+              "RelativeToolTip": "database\\DAOConnection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAwBMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T10:04:12.234Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "HangNhapDAO.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\HangNhapDAO.cs",
+              "RelativeDocumentMoniker": "database\\HangNhapDAO.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\HangNhapDAO.cs",
+              "RelativeToolTip": "database\\HangNhapDAO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T11:12:23.246Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
               "Title": "NhanVienDAO.cs",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\NhanVienDAO.cs",
               "RelativeDocumentMoniker": "database\\NhanVienDAO.cs",
               "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\NhanVienDAO.cs",
               "RelativeToolTip": "database\\NhanVienDAO.cs",
-              "ViewState": "AgIAADgAAAAAAAAAAAAuwK0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALQAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-27T11:32:51.008Z"
+              "WhenOpened": "2025-09-27T11:32:51.008Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 22,
               "Title": "ThemNhanVien.cs",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\ThemNhanVien.cs",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\ThemNhanVien.cs",
               "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\ThemNhanVien.cs",
               "RelativeToolTip": "ViewQuanLiNguoiDung\\ThemNhanVien.cs",
-              "ViewState": "AgIAAFYAAAAAAAAAAAAYwGgAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAAwE0AAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T09:08:07.185Z"
+              "WhenOpened": "2025-09-23T09:08:07.185Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 23,
+              "Title": "DanhSachNhanVien.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAcwFYAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-23T04:49:27.989Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "DanhSachNhanVien.cs [Design]",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
+              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.cs [Design]",
+              "RelativeToolTip": "ViewQuanLiNguoiDung\\DanhSachNhanVien.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-23T04:50:28.068Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "LoaiHangDAO.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\LoaiHangDAO.cs",
+              "RelativeDocumentMoniker": "database\\LoaiHangDAO.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\LoaiHangDAO.cs",
+              "RelativeToolTip": "database\\LoaiHangDAO.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAgwEsAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T11:10:43.615Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "KhachHangDAO.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\KhachHangDAO.cs",
+              "RelativeDocumentMoniker": "database\\KhachHangDAO.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\KhachHangDAO.cs",
+              "RelativeToolTip": "database\\KhachHangDAO.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAYwBQAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T11:08:42.322Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "CTHDDAO.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\CTHDDAO.cs",
+              "RelativeDocumentMoniker": "database\\CTHDDAO.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\CTHDDAO.cs",
+              "RelativeToolTip": "database\\CTHDDAO.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAowGIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T10:56:56.165Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "NhaCungCapDAO.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\NhaCungCapDAO.cs",
+              "RelativeDocumentMoniker": "database\\NhaCungCapDAO.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\NhaCungCapDAO.cs",
+              "RelativeToolTip": "database\\NhaCungCapDAO.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwHAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T11:09:43.707Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "NhaCungCap.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\NhaCungCap.cs",
+              "RelativeDocumentMoniker": "model\\NhaCungCap.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\NhaCungCap.cs",
+              "RelativeToolTip": "model\\NhaCungCap.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T09:57:22.478Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "HangHoa.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\HangHoa.cs",
+              "RelativeDocumentMoniker": "model\\HangHoa.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\HangHoa.cs",
+              "RelativeToolTip": "model\\HangHoa.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T09:58:31.448Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "GiamGia.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\GiamGia.cs",
+              "RelativeDocumentMoniker": "model\\GiamGia.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\GiamGia.cs",
+              "RelativeToolTip": "model\\GiamGia.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAowD8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T12:12:58.497Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "CTHD.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\CTHD.cs",
+              "RelativeDocumentMoniker": "model\\CTHD.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\CTHD.cs",
+              "RelativeToolTip": "model\\CTHD.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T10:01:53.417Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "PhieuNhapHang.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\PhieuNhapHang.cs",
+              "RelativeDocumentMoniker": "model\\PhieuNhapHang.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\PhieuNhapHang.cs",
+              "RelativeToolTip": "model\\PhieuNhapHang.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAA7wDsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T09:59:49.56Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "LoaiHang.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\LoaiHang.cs",
+              "RelativeDocumentMoniker": "model\\LoaiHang.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\LoaiHang.cs",
+              "RelativeToolTip": "model\\LoaiHang.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T09:58:09.192Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "HoaDon.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\HoaDon.cs",
+              "RelativeDocumentMoniker": "model\\HoaDon.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\HoaDon.cs",
+              "RelativeToolTip": "model\\HoaDon.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAQwIAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T10:01:37.638Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "HangNhap.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\HangNhap.cs",
+              "RelativeDocumentMoniker": "model\\HangNhap.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\HangNhap.cs",
+              "RelativeToolTip": "model\\HangNhap.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAA7wEwAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T09:59:28.398Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "KhachHang.cs",
+              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\KhachHang.cs",
+              "RelativeDocumentMoniker": "model\\KhachHang.cs",
+              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\KhachHang.cs",
+              "RelativeToolTip": "model\\KhachHang.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAowDYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T09:56:51.06Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
               "Title": "Style.cs",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\Style\\Style.cs",
               "RelativeDocumentMoniker": "Style\\Style.cs",
@@ -299,162 +713,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "HangNhapDAO.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\HangNhapDAO.cs",
-              "RelativeDocumentMoniker": "database\\HangNhapDAO.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\HangNhapDAO.cs",
-              "RelativeToolTip": "database\\HangNhapDAO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAG0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T11:12:23.246Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "HoaDon.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\HoaDon.cs",
-              "RelativeDocumentMoniker": "model\\HoaDon.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\HoaDon.cs",
-              "RelativeToolTip": "model\\HoaDon.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T10:01:37.638Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "KhachHangDAO.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\KhachHangDAO.cs",
-              "RelativeDocumentMoniker": "database\\KhachHangDAO.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\KhachHangDAO.cs",
-              "RelativeToolTip": "database\\KhachHangDAO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T11:08:42.322Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Home.cs [Design]",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\Home.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\Home.cs",
-              "ToolTip": "C:\\src\\project\\23110188_NguyenChiCuong\\beauty-store\\ViewQuanLiNguoiDung\\Home.cs [Design]",
-              "RelativeToolTip": "..\\..\\23110188_NguyenChiCuong\\beauty-store\\ViewQuanLiNguoiDung\\Home.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T09:33:21.175Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "DangNhap.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DangNhap.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.cs",
-              "RelativeToolTip": "ViewQuanLiNguoiDung\\DangNhap.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAAAmwDsAAAAqAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-24T02:05:12.033Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "NguoiDungDAO.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\NguoiDungDAO.cs",
-              "RelativeDocumentMoniker": "database\\NguoiDungDAO.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\NguoiDungDAO.cs",
-              "RelativeToolTip": "database\\NguoiDungDAO.cs",
-              "ViewState": "AgIAAD0AAAAAAAAAAAAAwF8AAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-24T05:03:29.732Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Home.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\Home.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\Home.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\Home.cs",
-              "RelativeToolTip": "ViewQuanLiNguoiDung\\Home.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAIwFAAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T12:33:53.961Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "DAOConnection.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\DAOConnection.cs",
-              "RelativeDocumentMoniker": "database\\DAOConnection.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\DAOConnection.cs",
-              "RelativeToolTip": "database\\DAOConnection.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAwBgAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T10:04:12.234Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "CTHDDAO.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\CTHDDAO.cs",
-              "RelativeDocumentMoniker": "database\\CTHDDAO.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\CTHDDAO.cs",
-              "RelativeToolTip": "database\\CTHDDAO.cs",
-              "ViewState": "AgIAADAAAAAAAAAAAAAYwEAAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T10:56:56.165Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "DanhSachNhanVien.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
-              "RelativeToolTip": "ViewQuanLiNguoiDung\\DanhSachNhanVien.cs",
-              "ViewState": "AgIAABoAAAAAAAAAAAAmwDsAAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T04:49:27.989Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAApwBAAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T11:18:10.692Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "NhanVienRow.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\NhanVienRow.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\NhanVienRow.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\NhanVienRow.cs",
-              "RelativeToolTip": "ViewQuanLiNguoiDung\\NhanVienRow.cs",
-              "ViewState": "AgIAAEMAAAAAAAAAAAAQwFQAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T10:29:15.872Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "NhanVienJoinDAO.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\NhanVienJoinDAO.cs",
-              "RelativeDocumentMoniker": "database\\NhanVienJoinDAO.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\NhanVienJoinDAO.cs",
-              "RelativeToolTip": "database\\NhanVienJoinDAO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-27T11:51:29.449Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 39,
               "Title": "DanhSachNhanVien.Designer.cs",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.Designer.cs",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DanhSachNhanVien.Designer.cs",
@@ -462,57 +721,12 @@
               "RelativeToolTip": "ViewQuanLiNguoiDung\\DanhSachNhanVien.Designer.cs",
               "ViewState": "AgIAABYAAAAAAAAAAAAAAG4AAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T04:49:27.956Z"
+              "WhenOpened": "2025-09-23T04:49:27.956Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "SuaThongTinNhanVien.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
-              "RelativeToolTip": "ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T12:42:36.431Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "DoiMatKhau.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DoiMatKhau.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DoiMatKhau.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DoiMatKhau.cs",
-              "RelativeToolTip": "ViewQuanLiNguoiDung\\DoiMatKhau.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEUAAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-24T02:53:05.049Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "SuaThongTinNhanVien.cs [Design]",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs",
-              "ToolTip": "C:\\src\\project\\beauty-store\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs [Design]",
-              "RelativeToolTip": "..\\..\\beauty-store\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T08:45:45.495Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "DoiMatKhau.cs [Design]",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DoiMatKhau.cs",
-              "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DoiMatKhau.cs",
-              "ToolTip": "C:\\src\\project\\beauty-store\\beauty-store\\ViewQuanLiNguoiDung\\DoiMatKhau.cs [Design]",
-              "RelativeToolTip": "..\\..\\beauty-store\\beauty-store\\ViewQuanLiNguoiDung\\DoiMatKhau.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-24T02:51:15.78Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 40,
               "Title": "DangNhap.Designer.cs",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.Designer.cs",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DangNhap.Designer.cs",
@@ -520,11 +734,12 @@
               "RelativeToolTip": "ViewQuanLiNguoiDung\\DangNhap.Designer.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-24T11:28:55.313Z"
+              "WhenOpened": "2025-09-24T11:28:55.313Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 41,
               "Title": "Home.Designer.cs",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\Home.Designer.cs",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\Home.Designer.cs",
@@ -532,22 +747,24 @@
               "RelativeToolTip": "ViewQuanLiNguoiDung\\Home.Designer.cs",
               "ViewState": "AgIAAEwAAAAAAAAAAAAuwGMAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T04:49:27.736Z"
+              "WhenOpened": "2025-09-23T04:49:27.736Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 42,
               "Title": "DanhSachNhanVien.resx",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.resx",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DanhSachNhanVien.resx",
               "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DanhSachNhanVien.resx",
               "RelativeToolTip": "ViewQuanLiNguoiDung\\DanhSachNhanVien.resx",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2025-09-23T04:49:27.956Z"
+              "WhenOpened": "2025-09-23T04:49:27.956Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 43,
               "Title": "ThemNhanVien.Designer.cs",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\ThemNhanVien.Designer.cs",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\ThemNhanVien.Designer.cs",
@@ -555,11 +772,12 @@
               "RelativeToolTip": "ViewQuanLiNguoiDung\\ThemNhanVien.Designer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-23T12:44:20.253Z"
+              "WhenOpened": "2025-09-23T12:44:20.253Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 44,
               "Title": "NhanVienRow.Designer.cs",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\NhanVienRow.Designer.cs",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\NhanVienRow.Designer.cs",
@@ -567,33 +785,36 @@
               "RelativeToolTip": "ViewQuanLiNguoiDung\\NhanVienRow.Designer.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAAAAwDEBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-24T14:21:57.356Z"
+              "WhenOpened": "2025-09-24T14:21:57.356Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 45,
               "Title": "DangNhap.resx",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.resx",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DangNhap.resx",
               "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DangNhap.resx",
               "RelativeToolTip": "ViewQuanLiNguoiDung\\DangNhap.resx",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2025-09-24T12:55:25.9Z"
+              "WhenOpened": "2025-09-24T12:55:25.9Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 46,
               "Title": "SuaThongTinNhanVien.resx",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.resx",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\SuaThongTinNhanVien.resx",
               "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\SuaThongTinNhanVien.resx",
               "RelativeToolTip": "ViewQuanLiNguoiDung\\SuaThongTinNhanVien.resx",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2025-09-24T09:35:47.983Z"
+              "WhenOpened": "2025-09-24T09:35:47.983Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 47,
               "Title": "DoiMatKhau.Designer.cs",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\DoiMatKhau.Designer.cs",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\DoiMatKhau.Designer.cs",
@@ -601,162 +822,20 @@
               "RelativeToolTip": "ViewQuanLiNguoiDung\\DoiMatKhau.Designer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-24T05:09:01.197Z"
+              "WhenOpened": "2025-09-24T05:09:01.197Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "PhieuNhapHang.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\PhieuNhapHang.cs",
-              "RelativeDocumentMoniker": "model\\PhieuNhapHang.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\PhieuNhapHang.cs",
-              "RelativeToolTip": "model\\PhieuNhapHang.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAgwEIAAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T09:59:49.56Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
-              "Title": "NhaCungCap.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\NhaCungCap.cs",
-              "RelativeDocumentMoniker": "model\\NhaCungCap.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\NhaCungCap.cs",
-              "RelativeToolTip": "model\\NhaCungCap.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAAlwCIAAABSAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T09:57:22.478Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 37,
-              "Title": "LoaiHangDAO.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\LoaiHangDAO.cs",
-              "RelativeDocumentMoniker": "database\\LoaiHangDAO.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\LoaiHangDAO.cs",
-              "RelativeToolTip": "database\\LoaiHangDAO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGoAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T11:10:43.615Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "PhieuNhapHangDAO.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\PhieuNhapHangDAO.cs",
-              "RelativeDocumentMoniker": "database\\PhieuNhapHangDAO.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\PhieuNhapHangDAO.cs",
-              "RelativeToolTip": "database\\PhieuNhapHangDAO.cs",
-              "ViewState": "AgIAAFUAAAAAAAAAAAAAwGoAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T11:13:08.249Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 38,
-              "Title": "KhachHang.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\KhachHang.cs",
-              "RelativeDocumentMoniker": "model\\KhachHang.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\KhachHang.cs",
-              "RelativeToolTip": "model\\KhachHang.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T09:56:51.06Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 39,
-              "Title": "HangHoaDAO.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\HangHoaDAO.cs",
-              "RelativeDocumentMoniker": "database\\HangHoaDAO.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\HangHoaDAO.cs",
-              "RelativeToolTip": "database\\HangHoaDAO.cs",
-              "ViewState": "AgIAAFUAAAAAAAAAAAAywGgAAAA7AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T11:11:26.365Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 48,
               "Title": "Home.resx",
               "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\Home.resx",
               "RelativeDocumentMoniker": "ViewQuanLiNguoiDung\\Home.resx",
               "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\ViewQuanLiNguoiDung\\Home.resx",
               "RelativeToolTip": "ViewQuanLiNguoiDung\\Home.resx",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2025-09-23T04:49:27.727Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 41,
-              "Title": "HoaDonDAO.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\HoaDonDAO.cs",
-              "RelativeDocumentMoniker": "database\\HoaDonDAO.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\HoaDonDAO.cs",
-              "RelativeToolTip": "database\\HoaDonDAO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFsAAAA6AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T11:15:09.015Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 42,
-              "Title": "NhaCungCapDAO.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\database\\NhaCungCapDAO.cs",
-              "RelativeDocumentMoniker": "database\\NhaCungCapDAO.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\database\\NhaCungCapDAO.cs",
-              "RelativeToolTip": "database\\NhaCungCapDAO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGEAAAA9AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T11:09:43.707Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 43,
-              "Title": "CTHD.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\CTHD.cs",
-              "RelativeDocumentMoniker": "model\\CTHD.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\CTHD.cs",
-              "RelativeToolTip": "model\\CTHD.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T10:01:53.417Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 44,
-              "Title": "HangNhap.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\HangNhap.cs",
-              "RelativeDocumentMoniker": "model\\HangNhap.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\HangNhap.cs",
-              "RelativeToolTip": "model\\HangNhap.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T09:59:28.398Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 45,
-              "Title": "HangHoa.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\HangHoa.cs",
-              "RelativeDocumentMoniker": "model\\HangHoa.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\HangHoa.cs",
-              "RelativeToolTip": "model\\HangHoa.cs",
-              "ViewState": "AgIAAEEAAAAAAAAAAAAswFcAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T09:58:31.448Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 46,
-              "Title": "LoaiHang.cs",
-              "DocumentMoniker": "C:\\src\\project\\software-technique\\beauty-store\\model\\LoaiHang.cs",
-              "RelativeDocumentMoniker": "model\\LoaiHang.cs",
-              "ToolTip": "C:\\src\\project\\software-technique\\beauty-store\\model\\LoaiHang.cs",
-              "RelativeToolTip": "model\\LoaiHang.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAsAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-22T09:58:09.192Z"
+              "WhenOpened": "2025-09-23T04:49:27.727Z",
+              "EditorCaption": ""
             }
           ]
         }

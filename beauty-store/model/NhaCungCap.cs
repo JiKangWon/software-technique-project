@@ -6,33 +6,24 @@ using System.Threading.Tasks;
 
 namespace beauty_store.model
 {
-    internal class NhaCungCap
+    public class NhaCungCap
     {
-        private int nccId;             // identity PK
-        private string ten;            // NOT NULL
-        private string diaChi;        // NULL
-        private string sdt;           // NULL
-        private string email;         // NULL
+        private int nccId;
+        private string ten;
+        private string diaChi;
+        private string sdt;
+        private string email;
 
         public NhaCungCap()
         {
-            nccId = 0;
-            ten = string.Empty;
-            diaChi = null;
-            sdt = null;
-            email = null;
+            this.nccId = 0;
+            this.ten = string.Empty;
+            this.diaChi = null;
+            this.sdt = null;
+            this.email = null;
         }
 
-        public NhaCungCap(string ten, string diaChi = null, string sdt = null, string email = null)
-        {
-            nccId = 0;
-            this.ten = ten ?? throw new ArgumentNullException(nameof(ten));
-            this.diaChi = diaChi;
-            this.sdt = sdt;
-            this.email = email;
-        }
-
-        public NhaCungCap(int nccId, string ten, string diaChi, string sdt, string email)
+        public NhaCungCap(int nccId, string ten, string diaChi = null, string sdt = null, string email = null)
         {
             this.nccId = nccId;
             this.ten = ten ?? throw new ArgumentNullException(nameof(ten));
@@ -71,7 +62,9 @@ namespace beauty_store.model
             set => email = value;
         }
 
-        public override string ToString() => $"NCCID={NCCID}, Ten='{Ten}'";
+        public override string ToString()
+        {
+            return $"NCCID={NCCID}, Ten={Ten}";
+        }
     }
-
 }

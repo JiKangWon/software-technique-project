@@ -6,31 +6,30 @@ using System.Threading.Tasks;
 
 namespace beauty_store.model
 {
-    internal class HangNhap
+    public class HangNhap
     {
-        private int id;               // identity PK
-        private int phieuNhapId;      // NOT NULL
-        private int hangId;           // FK -> HangHoa
+        private int id;
+        private PhieuNhapHang phieuNhap;
+        private HangHoa hangHoa;
+        private int soLuong;
+        private decimal donGiaNhap;
 
         public HangNhap()
         {
-            id = 0;
-            phieuNhapId = 0;
-            hangId = 0;
+            this.id = 0;
+            this.phieuNhap = null;
+            this.hangHoa = null;
+            this.soLuong = 0;
+            this.donGiaNhap = 0m;
         }
 
-        public HangNhap(int phieuNhapId, int hangId)
-        {
-            id = 0;
-            this.phieuNhapId = phieuNhapId;
-            this.hangId = hangId;
-        }
-
-        public HangNhap(int id, int phieuNhapId, int hangId)
+        public HangNhap(int id, PhieuNhapHang phieuNhap, HangHoa hangHoa, int soLuong, decimal donGiaNhap)
         {
             this.id = id;
-            this.phieuNhapId = phieuNhapId;
-            this.hangId = hangId;
+            this.PhieuNhap = phieuNhap ?? throw new ArgumentNullException(nameof(phieuNhap));
+            this.HangHoa = hangHoa ?? throw new ArgumentNullException(nameof(hangHoa));
+            this.SoLuong = soLuong;
+            this.DonGiaNhap = donGiaNhap;
         }
 
         public int ID
@@ -39,19 +38,41 @@ namespace beauty_store.model
             set => id = value;
         }
 
-        public int PhieuNhap_ID
+        public PhieuNhapHang PhieuNhap
         {
-            get => phieuNhapId;
-            set => phieuNhapId = value;
+            get => phieuNhap;
+            set => phieuNhap = value ?? throw new ArgumentNullException(nameof(PhieuNhap));
         }
 
-        public int HangID
+        public HangHoa HangHoa
         {
-            get => hangId;
-            set => hangId = value;
+            get => hangHoa;
+            set => hangHoa = value ?? throw new ArgumentNullException(nameof(HangHoa));
         }
 
-        public override string ToString() => $"HangNhap ID={ID}, PhieuNhap={PhieuNhap_ID}, HangID={HangID}";
+        public int SoLuong
+        {
+            get => soLuong;
+            set
+            {
+                if (value <= 0) throw new ArgumentException("SoLuong phải > 0.");
+                soLuong = value;
+            }
+        }
+
+        public decimal DonGiaNhap
+        {
+            get => donGiaNhap;
+            set
+            {
+                if (value < 0) throw new ArgumentException("DonGiaNhap phải >= 0.");
+                donGiaNhap = value;
+            }
+        }
+
+        public override string ToString()
+        {
+            return $"HangNhap ID={ID}, Hang={HangHoa?.TenHang ?? "null"}, SoLuong={SoLuong}";
+        }
     }
-
 }

@@ -1,10 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using beauty_store.model;
 
 namespace beauty_store.database
@@ -14,24 +10,24 @@ namespace beauty_store.database
         public static List<NhaCungCap> SelectAll()
         {
             var list = new List<NhaCungCap>();
-            string sql = "SELECT NCCID, Ten, DiaChi, SDT, Email FROM NhaCungCap";
-
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                using (var r = cmd.ExecuteReader())
+                string sql = "SELECT NCCID, Ten, DiaChi, SDT, Email FROM NhaCungCap";
+                using (var cmd = new SqlCommand(sql, conn))
                 {
-                    while (r.Read())
+                    conn.Open();
+                    using (var r = cmd.ExecuteReader())
                     {
-                        var ncc = new NhaCungCap(
-                            r.GetInt32(r.GetOrdinal("NCCID")),
-                            r.GetString(r.GetOrdinal("Ten")),
-                            r.IsDBNull(r.GetOrdinal("DiaChi")) ? null : r.GetString(r.GetOrdinal("DiaChi")),
-                            r.IsDBNull(r.GetOrdinal("SDT")) ? null : r.GetString(r.GetOrdinal("SDT")),
-                            r.IsDBNull(r.GetOrdinal("Email")) ? null : r.GetString(r.GetOrdinal("Email"))
-                        );
-                        list.Add(ncc);
+                        while (r.Read())
+                        {
+                            list.Add(new NhaCungCap(
+                                r.GetInt32(0),
+                                r.GetString(1),
+                                r.IsDBNull(2) ? null : r.GetString(2),
+                                r.IsDBNull(3) ? null : r.GetString(3),
+                                r.IsDBNull(4) ? null : r.GetString(4)
+                            ));
+                        }
                     }
                 }
             }
@@ -41,85 +37,75 @@ namespace beauty_store.database
         public static NhaCungCap SelectById(int id)
         {
             NhaCungCap ncc = null;
-            string sql = "SELECT NCCID, Ten, DiaChi, SDT, Email FROM NhaCungCap WHERE NCCID=@id";
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@id", id);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                using (var r = cmd.ExecuteReader())
+                string sql = "SELECT NCCID, Ten, DiaChi, SDT, Email FROM NhaCungCap WHERE NCCID = @id";
+                using (var cmd = new SqlCommand(sql, conn))
                 {
-                    if (r.Read())
+                    cmd.Parameters.AddWithValue("@id", id);
+                    conn.Open();
+                    using (var r = cmd.ExecuteReader())
                     {
-                        ncc = new NhaCungCap(
-                            r.GetInt32(r.GetOrdinal("NCCID")),
-                            r.GetString(r.GetOrdinal("Ten")),
-                            r.IsDBNull(r.GetOrdinal("DiaChi")) ? null : r.GetString(r.GetOrdinal("DiaChi")),
-                            r.IsDBNull(r.GetOrdinal("SDT")) ? null : r.GetString(r.GetOrdinal("SDT")),
-                            r.IsDBNull(r.GetOrdinal("Email")) ? null : r.GetString(r.GetOrdinal("Email"))
-                        );
+                        if (r.Read())
+                            ncc = new NhaCungCap(r.GetInt32(0), r.GetString(1),
+                                r.IsDBNull(2) ? null : r.GetString(2),
+                                r.IsDBNull(3) ? null : r.GetString(3),
+                                r.IsDBNull(4) ? null : r.GetString(4));
                     }
                 }
             }
             return ncc;
         }
 
-        public static int Insert(NhaCungCap item)
+        public static int Insert(NhaCungCap ncc)
         {
-            string sql = "INSERT INTO NhaCungCap (Ten, DiaChi, SDT, Email) VALUES (@ten, @dc, @sdt, @email)";
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@ten", item.Ten);
-                cmd.Parameters.AddWithValue("@dc", (object)item.DiaChi ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@sdt", (object)item.SDT ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@email", (object)item.Email ?? DBNull.Value);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = @"INSERT INTO NhaCungCap (Ten, DiaChi, SDT, Email)
+                               VALUES (@ten, @diachi, @sdt, @email); SELECT CAST(SCOPE_IDENTITY() AS int);";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@ten", ncc.Ten);
+                    cmd.Parameters.AddWithValue("@diachi", (object)ncc.DiaChi ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@sdt", (object)ncc.SDT ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@email", (object)ncc.Email ?? DBNull.Value);
+                    conn.Open();
+                    var id = Convert.ToInt32(cmd.ExecuteScalar());
+                    ncc.NCCID = id;
+                    return id;
+                }
             }
         }
 
-        public static int Insert(List<NhaCungCap> items)
+        public static int Update(NhaCungCap ncc)
         {
-            int cnt = 0;
-            foreach (var it in items) cnt += Insert(it);
-            return cnt;
-        }
-
-        public static int Update(NhaCungCap item)
-        {
-            string sql = "UPDATE NhaCungCap SET Ten=@ten, DiaChi=@dc, SDT=@sdt, Email=@email WHERE NCCID=@id";
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@ten", item.Ten);
-                cmd.Parameters.AddWithValue("@dc", (object)item.DiaChi ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@sdt", (object)item.SDT ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@email", (object)item.Email ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@id", item.NCCID);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = @"UPDATE NhaCungCap SET Ten=@ten, DiaChi=@diachi, SDT=@sdt, Email=@email WHERE NCCID=@id";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@ten", ncc.Ten);
+                    cmd.Parameters.AddWithValue("@diachi", (object)ncc.DiaChi ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@sdt", (object)ncc.SDT ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@email", (object)ncc.Email ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@id", ncc.NCCID);
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
+                }
             }
-        }
-
-        public static int Delete(NhaCungCap item) => Delete(item.NCCID);
-
-        public static int Delete(List<NhaCungCap> items)
-        {
-            int cnt = 0;
-            foreach (var it in items) cnt += Delete(it.NCCID);
-            return cnt;
         }
 
         public static int Delete(int id)
         {
-            string sql = "DELETE FROM NhaCungCap WHERE NCCID=@id";
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@id", id);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = "DELETE FROM NhaCungCap WHERE NCCID=@id";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", id);
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
+                }
             }
         }
     }

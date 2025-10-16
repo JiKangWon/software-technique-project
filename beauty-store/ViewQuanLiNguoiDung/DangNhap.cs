@@ -38,7 +38,7 @@ namespace beauty_store.ViewQuanLiNguoiDung
             string username = txtUser.Text;
             string password = txtPass.Text;
             byte[] mk = NguoiDung.HashPassword(password);
-            NguoiDung nguoiDung = NguoiDungDAO.selectByUsername(username);
+            NguoiDung nguoiDung = NguoiDungDAO.SelectByUsername(username);
             if (nguoiDung == null)
             {
                 MessageBox.Show("Username không tồn tại");
@@ -50,14 +50,14 @@ namespace beauty_store.ViewQuanLiNguoiDung
                 return;
             }
             NhanVien nv = NhanVienDAO.SelectById(nguoiDung.NguoiDungID);
-            if (nv.QuanLiID != 0)
+            if (nv.QuanLi != null)
             {
                 MessageBox.Show("Tính năng này chỉ dành cho quản lí");
                 return;
             }
             txtUser.Text = "";
             txtPass.Text = "";
-            Home home = new Home(nguoiDung, this);
+            Home home = new Home(nv, this);
             home.Show();
             this.Hide();
         }

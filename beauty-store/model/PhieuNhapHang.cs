@@ -6,46 +6,26 @@ using System.Threading.Tasks;
 
 namespace beauty_store.model
 {
-    internal class PhieuNhapHang
+    public class PhieuNhapHang
     {
-        private int id;               // identity PK
-        private int idHangNhap;       // FK -> HangNhap.ID
-        private int nhanVienId;       // FK -> NhanVien
-        private DateTime ngayNhap;    // DATETIME2 NOT NULL
-        private int soLuong;          // INT NOT NULL
-        private decimal donGiaNhap;   // DECIMAL(18,2) NOT NULL
-        private string ghiChu;       // NVARCHAR(300) NULL
+        private int id;
+        private NhanVien nhanVien;
+        private DateTime ngayNhap;
+        private string ghiChu;
 
         public PhieuNhapHang()
         {
-            id = 0;
-            idHangNhap = 0;
-            nhanVienId = 0;
-            ngayNhap = DateTime.Now;
-            soLuong = 0;
-            donGiaNhap = 0m;
-            ghiChu = null;
+            this.id = 0;
+            this.nhanVien = null;
+            this.ngayNhap = DateTime.Now;
+            this.ghiChu = null;
         }
 
-        public PhieuNhapHang(int idHangNhap, int nhanVienId, DateTime ngayNhap, int soLuong, decimal donGiaNhap, string ghiChu = null)
-        {
-            id = 0;
-            this.idHangNhap = idHangNhap;
-            this.nhanVienId = nhanVienId;
-            this.ngayNhap = ngayNhap;
-            this.soLuong = soLuong;
-            this.donGiaNhap = donGiaNhap;
-            this.ghiChu = ghiChu;
-        }
-
-        public PhieuNhapHang(int id, int idHangNhap, int nhanVienId, DateTime ngayNhap, int soLuong, decimal donGiaNhap, string ghiChu)
+        public PhieuNhapHang(int id, NhanVien nhanVien, DateTime? ngayNhap = null, string ghiChu = null)
         {
             this.id = id;
-            this.idHangNhap = idHangNhap;
-            this.nhanVienId = nhanVienId;
-            this.ngayNhap = ngayNhap;
-            this.soLuong = soLuong;
-            this.donGiaNhap = donGiaNhap;
+            this.NhanVien = nhanVien ?? throw new ArgumentNullException(nameof(nhanVien));
+            this.ngayNhap = ngayNhap ?? DateTime.Now;
             this.ghiChu = ghiChu;
         }
 
@@ -55,16 +35,10 @@ namespace beauty_store.model
             set => id = value;
         }
 
-        public int IDHangNhap
+        public NhanVien NhanVien
         {
-            get => idHangNhap;
-            set => idHangNhap = value;
-        }
-
-        public int NhanVienID
-        {
-            get => nhanVienId;
-            set => nhanVienId = value;
+            get => nhanVien;
+            set => nhanVien = value ?? throw new ArgumentNullException(nameof(NhanVien));
         }
 
         public DateTime NgayNhap
@@ -73,25 +47,15 @@ namespace beauty_store.model
             set => ngayNhap = value;
         }
 
-        public int SoLuong
-        {
-            get => soLuong;
-            set => soLuong = value;
-        }
-
-        public decimal DonGiaNhap
-        {
-            get => donGiaNhap;
-            set => donGiaNhap = value;
-        }
-
         public string GhiChu
         {
             get => ghiChu;
             set => ghiChu = value;
         }
 
-        public override string ToString() => $"PNH ID={ID}, HangNhap={IDHangNhap}, NV={NhanVienID}, Qty={SoLuong}";
+        public override string ToString()
+        {
+            return $"PhieuNhap ID={ID}, NhanVien={NhanVien?.NguoiDung?.TK ?? "null"}, NgayNhap={NgayNhap:g}";
+        }
     }
-
 }

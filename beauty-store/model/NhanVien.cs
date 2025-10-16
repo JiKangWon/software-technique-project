@@ -1,81 +1,53 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace beauty_store.model
 {
     public class NhanVien
     {
-        private int nhanVienId;         // PK, chung với NguoiDung
-        private DateTime ngThue;        // NOT NULL
-        private decimal luong;          // NOT NULL
-        private int quanLiId;
-        private int isActive;
+        private NguoiDung nguoiDung;
+        private DateTime ngThue;
+        private decimal luong;
+        private bool isActive;
+        private DateTime? ngayNghiViec;
+        private NhanVien quanLi;
 
         public NhanVien()
         {
-            this.nhanVienId = 0;
+            this.nguoiDung = null;
             this.ngThue = DateTime.Now.Date;
             this.luong = 0m;
-            this.quanLiId = 0;
-            this.isActive = 1;
+            this.isActive = true;
+            this.ngayNghiViec = null;
+            this.quanLi = null;
         }
 
-        // Constructor tạo mới (chưa có ID)
-        public NhanVien(DateTime ngThue, decimal luong, int quanLiId)
+        // Constructor chính (có thể truyền quanLi)
+        public NhanVien(NguoiDung nguoiDung, DateTime? ngThue = null,
+                        decimal luong = 0m, bool isActive = true,
+                        DateTime? ngayNghiViec = null, NhanVien quanLi = null)
         {
-            this.nhanVienId = 0;
-            this.ngThue = ngThue;
-            this.luong = luong;
-            this.quanLiId = quanLiId;
-            this.isActive = 1;
+            this.NguoiDung = nguoiDung ?? throw new ArgumentNullException(nameof(nguoiDung));
+            this.ngThue = ngThue ?? DateTime.Now.Date;
+            this.Luong = luong;
+            this.IsActive = isActive;
+            this.NgayNghiViec = ngayNghiViec;
+            this.quanLi = quanLi; // có thể null
+        }
+        public NhanVien(NguoiDung nguoiDung, 
+                decimal luong = 0m, NhanVien quanLi = null)
+        {
+            this.NguoiDung = nguoiDung ?? throw new ArgumentNullException(nameof(nguoiDung));
+            this.ngThue = DateTime.Now.Date;
+            this.Luong = luong;
+            this.IsActive = true;
+            this.NgayNghiViec = null;
+            this.quanLi = quanLi;
         }
 
-        // Full constructor (có ID)
-        public NhanVien(int nhanVienId, DateTime ngThue, decimal luong, int quanLiId)
+        public NguoiDung NguoiDung
         {
-            this.nhanVienId = nhanVienId;
-            this.ngThue = ngThue;
-            this.luong = luong;
-            this.quanLiId =quanLiId;
-            this.isActive = 1;
-        }
-        public NhanVien(int nhanVienId, DateTime ngThue, decimal luong, int quanLiId, int isActive)
-        {
-            this.nhanVienId = nhanVienId;
-            this.ngThue = ngThue;
-            this.luong = luong;
-            this.quanLiId = quanLiId;
-            this.isActive = isActive;
-        }
-        public NhanVien(int nhanVienId,  decimal luong, int quanLiId)
-        {
-            this.nhanVienId = nhanVienId;
-            this.ngThue = DateTime.Now;
-            this.luong = luong;
-            this.quanLiId = quanLiId;
-            this.isActive = 1;
-        }
-        public NhanVien(NhanVienJoin nhanVienJoin)
-        {
-            this.nhanVienId = nhanVienJoin.NhanVienID;
-            this.ngThue = nhanVienJoin.NgayThue;
-            this.luong = nhanVienJoin.Luong;
-            this.isActive = nhanVienJoin.IsActive;
-        }
-
-        public int NhanVienID
-        {
-            get => nhanVienId;
-            set => nhanVienId = value;
-        }
-
-        public int QuanLiID
-        {
-            get => quanLiId;
-            set => quanLiId = value;
+            get => nguoiDung;
+            set => nguoiDung = value ?? throw new ArgumentNullException(nameof(NguoiDung));
         }
 
         public DateTime NgThue
@@ -87,15 +59,37 @@ namespace beauty_store.model
         public decimal Luong
         {
             get => luong;
-            set => luong = value;
+            set
+            {
+                if (value < 0) throw new ArgumentException("Luong không thể âm.");
+                luong = value;
+            }
         }
-        public int IsActive
+
+        public bool IsActive
         {
             get => isActive;
             set => isActive = value;
         }
 
-        public override string ToString() => $"NhanVienID={NhanVienID}, NgThue={NgThue:d}, Luong={Luong}, IsActive={IsActive}";
-    }
+        public DateTime? NgayNghiViec
+        {
+            get => ngayNghiViec;
+            set => ngayNghiViec = value;
+        }
 
+        // MỚI: property QuanLi (nullable)
+        public NhanVien QuanLi
+        {
+            get => quanLi;
+            set => quanLi = value; // cho phép null
+        }
+
+        public override string ToString()
+        {
+            // hiển thị tên user chính và tên quản lí nếu có
+            string manager = QuanLi?.NguoiDung?.TK ?? "none";
+            return $"NhanVien(User={NguoiDung?.TK ?? "null"}, Manager={manager}, NgThue={NgThue:d}, IsActive={IsActive})";
+        }
+    }
 }

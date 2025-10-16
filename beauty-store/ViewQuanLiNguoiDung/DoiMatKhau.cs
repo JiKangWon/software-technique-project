@@ -9,21 +9,22 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using beauty_store.database;
 using beauty_store.model;
+using beauty_store.util;
 
 namespace beauty_store.ViewQuanLiNguoiDung
 {
     public partial class DoiMatKhau : UserControl
     {
-        private NguoiDung nguoiDung;
+        private NhanVien nhanVien;
         private Home home;
-        public DoiMatKhau()
+        public DoiMatKhau(NhanVien nhanVien, Home home)
         {
+            this.nhanVien = nhanVien;
+            this.home = home;
             InitializeComponent();
         }
-        public DoiMatKhau(NguoiDung nguoiDung, Home home)
+        public DoiMatKhau()
         {
-            this.nguoiDung = nguoiDung;
-            this.home = home;   
             InitializeComponent();
         }
 
@@ -38,7 +39,7 @@ namespace beauty_store.ViewQuanLiNguoiDung
             string newPassword = txtNew.Text;
             string cfmPassword = txtCfm.Text;
             byte[] mkCu = NguoiDung.HashPassword(oldPassword);
-            if (!mkCu.SequenceEqual(nguoiDung.MK))
+            if (!mkCu.SequenceEqual(nhanVien.NguoiDung.MK))
             {
                 MessageBox.Show("Mật khẩu cũ không đúng");
                 return;
@@ -49,8 +50,8 @@ namespace beauty_store.ViewQuanLiNguoiDung
                 return;
             }
             byte[] mkMoi = NguoiDung.HashPassword(cfmPassword);
-            nguoiDung.MK = mkMoi;
-            NguoiDungDAO.update(nguoiDung);
+            nhanVien.NguoiDung.MK = mkMoi;
+            NguoiDungDAO.Update(nhanVien.NguoiDung);
             MessageBox.Show("Đổi mật khẩu thành công");
             this.home.DangXuat();
         }

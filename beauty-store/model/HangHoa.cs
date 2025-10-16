@@ -6,44 +6,44 @@ using System.Threading.Tasks;
 
 namespace beauty_store.model
 {
-    internal class HangHoa
+    public class HangHoa
     {
-        private int hangId;           // identity PK
-        private string tenHang;       // NOT NULL
-        private int? loaiHangId;      // INT (nullable in schema)
-        private int nccId;            // NOT NULL
-        private string dvt;          // NVARCHAR(20) NULL
-        private DateTime? hsd;        // DATE NULL
-        private string ghiChu;       // NVARCHAR(300) NULL
+        private int hangId;
+        private string tenHang;
+        private LoaiHang loaiHang;
+        private NhaCungCap nhaCungCap;
+        private string dvt;
+        private DateTime? hsd;
+        private decimal giaNhap;
+        private decimal giaBan;
+        private int soLuongTon;
+        private string ghiChu;
 
         public HangHoa()
         {
-            hangId = 0;
-            tenHang = string.Empty;
-            loaiHangId = null;
-            nccId = 0;
-            dvt = null;
-            hsd = null;
-            ghiChu = null;
+            this.hangId = 0;
+            this.tenHang = string.Empty;
+            this.loaiHang = null;
+            this.nhaCungCap = null;
+            this.dvt = null;
+            this.hsd = null;
+            this.giaNhap = 0m;
+            this.giaBan = 0m;
+            this.soLuongTon = 0;
+            this.ghiChu = null;
         }
 
-        public HangHoa(string tenHang, int nccId, int? loaiHangId = null, string dvt = null, DateTime? hsd = null, string ghiChu = null)
-        {
-            hangId = 0;
-            this.tenHang = tenHang ?? throw new ArgumentNullException(nameof(tenHang));
-            this.loaiHangId = loaiHangId;
-            this.nccId = nccId;
-            this.dvt = dvt;
-            this.hsd = hsd;
-            this.ghiChu = ghiChu;
-        }
-
-        public HangHoa(int hangId, string tenHang, int? loaiHangId, int nccId, string dvt, DateTime? hsd, string ghiChu)
+        public HangHoa(int hangId, string tenHang, NhaCungCap nhaCungCap,
+                       decimal giaNhap, decimal giaBan, int soLuongTon = 0,
+                       LoaiHang loaiHang = null, string dvt = null, DateTime? hsd = null, string ghiChu = null)
         {
             this.hangId = hangId;
-            this.tenHang = tenHang ?? throw new ArgumentNullException(nameof(tenHang));
-            this.loaiHangId = loaiHangId;
-            this.nccId = nccId;
+            this.TenHang = tenHang ?? throw new ArgumentNullException(nameof(tenHang));
+            this.NhaCungCap = nhaCungCap ?? throw new ArgumentNullException(nameof(nhaCungCap));
+            this.GiaNhap = giaNhap;
+            this.GiaBan = giaBan;
+            this.SoLuongTon = soLuongTon;
+            this.loaiHang = loaiHang;
             this.dvt = dvt;
             this.hsd = hsd;
             this.ghiChu = ghiChu;
@@ -61,16 +61,16 @@ namespace beauty_store.model
             set => tenHang = value ?? throw new ArgumentNullException(nameof(TenHang));
         }
 
-        public int? LoaiHangID
+        public LoaiHang LoaiHang
         {
-            get => loaiHangId;
-            set => loaiHangId = value;
+            get => loaiHang;
+            set => loaiHang = value;
         }
 
-        public int NCCID
+        public NhaCungCap NhaCungCap
         {
-            get => nccId;
-            set => nccId = value;
+            get => nhaCungCap;
+            set => nhaCungCap = value ?? throw new ArgumentNullException(nameof(NhaCungCap));
         }
 
         public string DVT
@@ -85,13 +85,45 @@ namespace beauty_store.model
             set => hsd = value;
         }
 
+        public decimal GiaNhap
+        {
+            get => giaNhap;
+            set
+            {
+                if (value < 0) throw new ArgumentException("GiaNhap phải >= 0.");
+                giaNhap = value;
+            }
+        }
+
+        public decimal GiaBan
+        {
+            get => giaBan;
+            set
+            {
+                if (value < 0) throw new ArgumentException("GiaBan phải >= 0.");
+                giaBan = value;
+            }
+        }
+
+        public int SoLuongTon
+        {
+            get => soLuongTon;
+            set
+            {
+                if (value < 0) throw new ArgumentException("SoLuongTon phải >= 0.");
+                soLuongTon = value;
+            }
+        }
+
         public string GhiChu
         {
             get => ghiChu;
             set => ghiChu = value;
         }
 
-        public override string ToString() => $"HangID={HangID}, Ten='{TenHang}'";
+        public override string ToString()
+        {
+            return $"HangID={HangID}, TenHang={TenHang}, NCC={NhaCungCap?.Ten ?? "null"}, Ton={SoLuongTon}";
+        }
     }
-
 }

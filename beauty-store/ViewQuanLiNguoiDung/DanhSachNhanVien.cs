@@ -16,28 +16,19 @@ namespace beauty_store.ViewQuanLiNguoiDung
 {
     public partial class DanhSachNhanVien : UserControl
     {
-        private NguoiDung quanLi;
         private Home home;
-        List<NhanVienJoin> listNhanVien;
+        List<NhanVien> listNhanVien;
         public DanhSachNhanVien()
         {
             InitializeComponent();
-            listNhanVien = NhanVienJoinDAO.SelectAll();
-            setBorderRadius();
-        }
-        public DanhSachNhanVien(NguoiDung quanLi)
-        {
-            this.quanLi = quanLi;
-            InitializeComponent();
-            listNhanVien = NhanVienJoinDAO.SelectAll();
+            listNhanVien = NhanVienDAO.SelectAll();
             setBorderRadius();
         }
         public DanhSachNhanVien(Home home)
         {
-            this.quanLi = home.QuanLi;
             this.home = home;
             InitializeComponent();
-            listNhanVien = NhanVienJoinDAO.SelectAll();
+            listNhanVien = NhanVienDAO.SelectAll();
             setBorderRadius();
         }
         private void setBorderRadius()
@@ -52,7 +43,7 @@ namespace beauty_store.ViewQuanLiNguoiDung
         private void FillData()
         {
             EmptyData();
-            foreach (NhanVienJoin nv in listNhanVien)
+            foreach (NhanVien nv in listNhanVien)
             {
                 NhanVienRow nvRow = new NhanVienRow(nv, home);
                 nvRow.Margin = new Padding(0, 0, 0, 20);
@@ -62,10 +53,10 @@ namespace beauty_store.ViewQuanLiNguoiDung
                 fllEmp.Controls.Add(nvRow);
             }
         }
-        private void FillData(List<NhanVienJoin> lstNV)
+        private void FillData(List<NhanVien> lstNV)
         {
             EmptyData();
-            foreach (NhanVienJoin nv in lstNV)
+            foreach (NhanVien nv in lstNV)
             {
                 NhanVienRow nvRow = new NhanVienRow(nv, home);
                 nvRow.Margin = new Padding(0, 0, 0, 20);
@@ -76,7 +67,7 @@ namespace beauty_store.ViewQuanLiNguoiDung
                 fllEmp.Controls.Add(nvRow);
             }
         }
-        private void FillData(NhanVienJoin nhanVien)
+        private void FillData(NhanVien nhanVien)
         {
             EmptyData();
             NhanVienRow nvRow = new NhanVienRow(nhanVien, home);
@@ -93,26 +84,7 @@ namespace beauty_store.ViewQuanLiNguoiDung
         }
         private void txtEmp_TextChanged(object sender, EventArgs e)
         {
-            string inputID = txtEmp.Text;
-            if(inputID=="")
-            {
-                FillData();
-                return;
-            }
-
-            bool check = int.TryParse(inputID, out int nhanVienID);
-            if (check) { 
-                NhanVienJoin nhanVien = NhanVienJoinDAO.SelectById(nhanVienID);
-                if (nhanVien != null) {
-                    FillData(nhanVien);
-                } else
-                {
-                    EmptyData();
-                }
-            } else
-            {
-                EmptyData();
-            }
+            findEmp();
         }
 
         private void txtEmp_TextChanged_1(object sender, EventArgs e)
@@ -127,20 +99,20 @@ namespace beauty_store.ViewQuanLiNguoiDung
                 FillData();
                 return;
             }
-            List<NhanVienJoin> listFindNV = new List<NhanVienJoin>();
-            foreach (NhanVienJoin nv in listNhanVien)
+            List<NhanVien> listFindNV = new List<NhanVien>();
+            foreach (NhanVien nv in listNhanVien)
             {
                 bool check = int.TryParse(inputData, out int nhanVienID);
                 if (check)
                 {
-                    if(nv.NhanVienID == nhanVienID)
+                    if(nv.NguoiDung.NguoiDungID == nhanVienID)
                     {
                         listFindNV.Add(nv);
                     }
                 }
                 else
                 {
-                    if(nv.HoTen.Contains(inputData)|| nv.Username.Contains(inputData))
+                    if(nv.NguoiDung.HoTen.Contains(inputData)|| nv.NguoiDung.TK.Contains(inputData))
                     {
                         listFindNV.Add(nv);
                     }

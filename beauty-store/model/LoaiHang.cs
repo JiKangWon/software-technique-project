@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace beauty_store.model
 {
-    internal class LoaiHang
+    public class LoaiHang
     {
         private int loaiHangId;       // identity PK
         private string tenLoaiHang;   // NOT NULL

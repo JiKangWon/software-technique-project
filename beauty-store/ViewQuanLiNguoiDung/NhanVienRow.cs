@@ -14,40 +14,41 @@ namespace beauty_store.ViewQuanLiNguoiDung
 {
     public partial class NhanVienRow : UserControl
     {
-        private NhanVienJoin nhanVien;
+        private NhanVien nhanVien;
         private Home home;
+        public NhanVienRow(NhanVien nhanVien, Home home)
+        {
+            this.home = home;
+            this.nhanVien = nhanVien;
+            InitializeComponent();
+            InitialStyle();
+        }
         public NhanVienRow()
         {
             this.home = null;
             this.nhanVien = null;
             InitializeComponent();
+            InitialStyle();
         }
-        public NhanVienRow(NhanVienJoin nhanVien)
+        private void InitialStyle()
         {
-            this.nhanVien = nhanVien;
-            this.home = null;
-            InitializeComponent();
-            FillData();
+            if (nhanVien.QuanLi == null)
+            {
+                btnEdit.Enabled = false;
+                btnOffboard.Enabled = false;
+            }
         }
-        public NhanVienRow(NhanVienJoin nhanVien, Home home)
-        {
-            this.nhanVien = nhanVien;
-            this.home = home;
-            InitializeComponent();
-            FillData();
-        }
-
         private void FillData()
         {
-            lblName.Text = nhanVien.HoTen;
-            lblGender.Text = (nhanVien.GioiTinh.ToString().Equals("M")) ? "Nam" : "Nữ";
-            lblBrd.Text = nhanVien.NgSinh.ToString("dd/MM/yyyy");
-            lblAddress.Text = nhanVien.DiaChi;
-            lblPnb.Text = nhanVien.SDT;
-            lblAccount.Text = nhanVien.Username;
-            lblHiredDate.Text = nhanVien.NgayThue.ToString("dd/MM/yyyy");
+            lblName.Text = nhanVien.NguoiDung.HoTen;
+            lblGender.Text = (nhanVien.NguoiDung.GioiTinh.ToString().Equals("M")) ? "Nam" : "Nữ";
+            lblBrd.Text = nhanVien.NguoiDung.NgSinh.ToString("dd/MM/yyyy");
+            lblAddress.Text = nhanVien.NguoiDung.DiaChi;
+            lblPnb.Text = nhanVien.NguoiDung.SDT;
+            lblAccount.Text = nhanVien.NguoiDung.TK;
+            lblHiredDate.Text = nhanVien.NgThue.ToString("dd/MM/yyyy");
             lblSalary.Text = nhanVien.Luong.ToString()+"VNĐ";
-            this.btnSoftDel.Text = (this.nhanVien.IsActive == 1) ? "Thôi việc" : "Hoàn tác";
+            this.btnOffboard.Text = (this.nhanVien.IsActive) ? "Thôi việc" : "Hoàn tác";
         }
 
         private void NhanVienRow_Load(object sender, EventArgs e)
@@ -73,15 +74,14 @@ namespace beauty_store.ViewQuanLiNguoiDung
         }
         private void changeActive()
         {
-            nhanVien.IsActive = (nhanVien.IsActive + 1) % 2;
-            NhanVien nv = new NhanVien(nhanVien);
-            if(nhanVien.IsActive == 0)
+            nhanVien.IsActive = !nhanVien.IsActive;
+            if(!nhanVien.IsActive)
             {
-                NhanVienDAO.Offboard(nv.NhanVienID, nhanVien.HoTen + " xin nghỉ vì công việc cá nhân");
+                NhanVienDAO.Offboard(nhanVien.NguoiDung.NguoiDungID, nhanVien.NguoiDung.DiaChi + " xin nghỉ vì công việc cá nhân");
             }
             else
             {
-                NhanVienDAO.Update(nv);
+                NhanVienDAO.Update(nhanVien);
             }
                FillData();
         }
@@ -97,6 +97,11 @@ namespace beauty_store.ViewQuanLiNguoiDung
         }
 
         private void lblHiredDate_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblSalary_Click(object sender, EventArgs e)
         {
 
         }

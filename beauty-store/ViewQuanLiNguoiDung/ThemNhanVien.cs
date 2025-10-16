@@ -15,31 +15,20 @@ namespace beauty_store.ViewQuanLiNguoiDung
 {
     public partial class ThemNhanVien : UserControl
     {
-        private NguoiDung quanLi;
+        private NhanVien quanLi;
         private Home home;
 
-        public ThemNhanVien()
-        {
-            InitializeComponent();
-            dtpBrd.CustomFormat = "dd/MM/yyyy";
-            cbbGender.Items.Add("M");
-            cbbGender.Items.Add("F");
-
-        }
-        public ThemNhanVien(NguoiDung quanLi)
-        {
-            this.quanLi = quanLi;
-            InitializeComponent();
-            dtpBrd.CustomFormat = "dd/MM/yyyy";
-            cbbGender.Items.Add("M");
-            cbbGender.Items.Add("F");
-
-        }
-
-        public ThemNhanVien(NguoiDung quanLi, Home home)
+        public ThemNhanVien(NhanVien quanLi, Home home)
         {
             this.quanLi = quanLi;
             this.home = home;
+            InitializeComponent();
+            dtpBrd.CustomFormat = "dd/MM/yyyy";
+            cbbGender.Items.Add("M");
+            cbbGender.Items.Add("F");
+        }
+        public ThemNhanVien()
+        {
             InitializeComponent();
             dtpBrd.CustomFormat = "dd/MM/yyyy";
             cbbGender.Items.Add("M");
@@ -68,22 +57,25 @@ namespace beauty_store.ViewQuanLiNguoiDung
             string password = txtPass.Text;
             string confirmPassword = txtCfmPass.Text;
             string salary = txtSal.Text;
+            string email = txtEmail.Text;
             decimal luong;
             Decimal.TryParse(txtSal.Text, out luong);
 
             byte[] mk = NguoiDung.HashPassword(password);
             // Validation thành công
-            NguoiDung nguoiDung = new NguoiDung(hoTen, gioiTinh, ngaySinh, diaChi, sdt, tk, mk);
-            if (NguoiDungDAO.insert(nguoiDung) != 1)
+            NguoiDung nguoiDung = new NguoiDung(hoTen, gioiTinh, ngaySinh, diaChi, sdt,email, tk, mk);
+            int newID = NguoiDungDAO.Insert(nguoiDung);
+            if (newID==0)
             {
                 MessageBox.Show("Có lỗi xảy ra khi thêm nhân viên mới!");
                 return;
             }
-            NhanVien nhanVien = new NhanVien(nguoiDung.NguoiDungID, luong, quanLi.NguoiDungID);
+            nguoiDung.NguoiDungID = newID;
+            NhanVien nhanVien = new NhanVien(nguoiDung, luong, quanLi);
             if (NhanVienDAO.Insert(nhanVien) != 1)
             {
                 MessageBox.Show("Có lỗi xảy ra khi thêm nhân viên mới!");
-                NguoiDungDAO.delete(nguoiDung.NguoiDungID);
+                NguoiDungDAO.Delete(nguoiDung);
                 return;
             }
             MessageBox.Show("Thêm nhân viên mới thành công");

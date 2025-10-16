@@ -1,111 +1,197 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.SqlClient;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Data.SqlClient;
 using beauty_store.model;
 
 namespace beauty_store.database
 {
     internal class HangNhapDAO
     {
+        // Select tất cả HangNhap
         public static List<HangNhap> SelectAll()
         {
             var list = new List<HangNhap>();
-            string sql = "SELECT ID, PhieuNhap_ID, HangID FROM HangNhap";
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                using (var r = cmd.ExecuteReader())
+                string sql = @"SELECT hn.ID, hn.PhieuNhap_ID, hn.HangID, hn.SoLuong, hn.DonGiaNhap,
+                                      h.TenHang, h.GiaNhap, h.GiaBan, h.SoLuongTon
+                               FROM HangNhap hn
+                               LEFT JOIN HangHoa h ON hn.HangID = h.HangID";
+                using (var cmd = new SqlCommand(sql, conn))
                 {
-                    while (r.Read())
+                    conn.Open();
+                    using (var r = cmd.ExecuteReader())
                     {
-                        list.Add(new HangNhap(
-                            r.GetInt32(r.GetOrdinal("ID")),
-                            r.GetInt32(r.GetOrdinal("PhieuNhap_ID")),
-                            r.GetInt32(r.GetOrdinal("HangID"))
-                        ));
+                        while (r.Read())
+                        {
+                            var phieu = new PhieuNhapHang { ID = r.GetInt32(r.GetOrdinal("PhieuNhap_ID")) };
+                            var hang = new HangHoa
+                            {
+                                HangID = r.GetInt32(r.GetOrdinal("HangID")),
+                                TenHang = r.IsDBNull(r.GetOrdinal("TenHang")) ? string.Empty : r.GetString(r.GetOrdinal("TenHang")),
+                                GiaNhap = r.IsDBNull(r.GetOrdinal("GiaNhap")) ? 0m : r.GetDecimal(r.GetOrdinal("GiaNhap")),
+                                GiaBan = r.IsDBNull(r.GetOrdinal("GiaBan")) ? 0m : r.GetDecimal(r.GetOrdinal("GiaBan")),
+                                SoLuongTon = r.IsDBNull(r.GetOrdinal("SoLuongTon")) ? 0 : r.GetInt32(r.GetOrdinal("SoLuongTon"))
+                            };
+
+                            var hn = new HangNhap(
+                                r.GetInt32(r.GetOrdinal("ID")),
+                                phieu,
+                                hang,
+                                r.GetInt32(r.GetOrdinal("SoLuong")),
+                                r.GetDecimal(r.GetOrdinal("DonGiaNhap"))
+                            );
+                            list.Add(hn);
+                        }
                     }
                 }
             }
             return list;
         }
 
+        // Select by ID
         public static HangNhap SelectById(int id)
         {
-            HangNhap obj = null;
-            string sql = "SELECT ID, PhieuNhap_ID, HangID FROM HangNhap WHERE ID=@id";
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@id", id);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                using (var r = cmd.ExecuteReader())
+                string sql = @"SELECT hn.ID, hn.PhieuNhap_ID, hn.HangID, hn.SoLuong, hn.DonGiaNhap,
+                                      h.TenHang, h.GiaNhap, h.GiaBan, h.SoLuongTon
+                               FROM HangNhap hn
+                               LEFT JOIN HangHoa h ON hn.HangID = h.HangID
+                               WHERE hn.ID = @id";
+                using (var cmd = new SqlCommand(sql, conn))
                 {
-                    if (r.Read())
-                        obj = new HangNhap(r.GetInt32(0), r.GetInt32(1), r.GetInt32(2));
+                    cmd.Parameters.AddWithValue("@id", id);
+                    conn.Open();
+                    using (var r = cmd.ExecuteReader())
+                    {
+                        if (r.Read())
+                        {
+                            var phieu = new PhieuNhapHang { ID = r.GetInt32(r.GetOrdinal("PhieuNhap_ID")) };
+                            var hang = new HangHoa
+                            {
+                                HangID = r.GetInt32(r.GetOrdinal("HangID")),
+                                TenHang = r.IsDBNull(r.GetOrdinal("TenHang")) ? string.Empty : r.GetString(r.GetOrdinal("TenHang")),
+                                GiaNhap = r.IsDBNull(r.GetOrdinal("GiaNhap")) ? 0m : r.GetDecimal(r.GetOrdinal("GiaNhap")),
+                                GiaBan = r.IsDBNull(r.GetOrdinal("GiaBan")) ? 0m : r.GetDecimal(r.GetOrdinal("GiaBan")),
+                                SoLuongTon = r.IsDBNull(r.GetOrdinal("SoLuongTon")) ? 0 : r.GetInt32(r.GetOrdinal("SoLuongTon"))
+                            };
+
+                            return new HangNhap(
+                                r.GetInt32(r.GetOrdinal("ID")),
+                                phieu,
+                                hang,
+                                r.GetInt32(r.GetOrdinal("SoLuong")),
+                                r.GetDecimal(r.GetOrdinal("DonGiaNhap"))
+                            );
+                        }
+                    }
                 }
             }
-            return obj;
+            return null;
         }
 
-        public static int Insert(HangNhap item)
+        // Select by PhieuNhap ID
+        public static List<HangNhap> SelectByPhieuNhapId(int phieuId)
         {
-            string sql = "INSERT INTO HangNhap (PhieuNhap_ID, HangID) VALUES (@pn, @hang)";
+            var list = new List<HangNhap>();
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@pn", item.PhieuNhap_ID);
-                cmd.Parameters.AddWithValue("@hang", item.HangID);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = @"SELECT hn.ID, hn.PhieuNhap_ID, hn.HangID, hn.SoLuong, hn.DonGiaNhap,
+                                      h.TenHang, h.GiaNhap, h.GiaBan, h.SoLuongTon
+                               FROM HangNhap hn
+                               LEFT JOIN HangHoa h ON hn.HangID = h.HangID
+                               WHERE hn.PhieuNhap_ID = @pid";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@pid", phieuId);
+                    conn.Open();
+                    using (var r = cmd.ExecuteReader())
+                    {
+                        while (r.Read())
+                        {
+                            var phieu = new PhieuNhapHang { ID = r.GetInt32(r.GetOrdinal("PhieuNhap_ID")) };
+                            var hang = new HangHoa
+                            {
+                                HangID = r.GetInt32(r.GetOrdinal("HangID")),
+                                TenHang = r.IsDBNull(r.GetOrdinal("TenHang")) ? string.Empty : r.GetString(r.GetOrdinal("TenHang")),
+                                GiaNhap = r.IsDBNull(r.GetOrdinal("GiaNhap")) ? 0m : r.GetDecimal(r.GetOrdinal("GiaNhap")),
+                                GiaBan = r.IsDBNull(r.GetOrdinal("GiaBan")) ? 0m : r.GetDecimal(r.GetOrdinal("GiaBan")),
+                                SoLuongTon = r.IsDBNull(r.GetOrdinal("SoLuongTon")) ? 0 : r.GetInt32(r.GetOrdinal("SoLuongTon"))
+                            };
+
+                            var hn = new HangNhap(
+                                r.GetInt32(r.GetOrdinal("ID")),
+                                phieu,
+                                hang,
+                                r.GetInt32(r.GetOrdinal("SoLuong")),
+                                r.GetDecimal(r.GetOrdinal("DonGiaNhap"))
+                            );
+                            list.Add(hn);
+                        }
+                    }
+                }
+            }
+            return list;
+        }
+
+        // Insert single HangNhap (non-transactional)
+        public static int Insert(HangNhap hn)
+        {
+            if (hn == null) throw new ArgumentNullException(nameof(hn));
+            using (var conn = DAOConnection.GetConnection())
+            {
+                string sql = @"INSERT INTO HangNhap (PhieuNhap_ID, HangID, SoLuong, DonGiaNhap)
+                               VALUES (@phieu, @hang, @sl, @dg);
+                               SELECT CAST(SCOPE_IDENTITY() AS int);";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@phieu", hn.PhieuNhap.ID);
+                    cmd.Parameters.AddWithValue("@hang", hn.HangHoa.HangID);
+                    cmd.Parameters.AddWithValue("@sl", hn.SoLuong);
+                    cmd.Parameters.AddWithValue("@dg", hn.DonGiaNhap);
+                    conn.Open();
+                    var id = Convert.ToInt32(cmd.ExecuteScalar());
+                    hn.ID = id;
+                    return id;
+                }
             }
         }
 
-        public static int Insert(List<HangNhap> items)
+        // Update HangNhap
+        public static int Update(HangNhap hn)
         {
-            int cnt = 0;
-            foreach (var it in items) cnt += Insert(it);
-            return cnt;
-        }
-
-        public static int Update(HangNhap item)
-        {
-            string sql = "UPDATE HangNhap SET PhieuNhap_ID=@pn, HangID=@hang WHERE ID=@id";
+            if (hn == null) throw new ArgumentNullException(nameof(hn));
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@pn", item.PhieuNhap_ID);
-                cmd.Parameters.AddWithValue("@hang", item.HangID);
-                cmd.Parameters.AddWithValue("@id", item.ID);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = @"UPDATE HangNhap SET PhieuNhap_ID=@phieu, HangID=@hang, SoLuong=@sl, DonGiaNhap=@dg WHERE ID=@id";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@phieu", hn.PhieuNhap.ID);
+                    cmd.Parameters.AddWithValue("@hang", hn.HangHoa.HangID);
+                    cmd.Parameters.AddWithValue("@sl", hn.SoLuong);
+                    cmd.Parameters.AddWithValue("@dg", hn.DonGiaNhap);
+                    cmd.Parameters.AddWithValue("@id", hn.ID);
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
+                }
             }
         }
 
-        public static int Delete(HangNhap item) => Delete(item.ID);
-
-        public static int Delete(List<HangNhap> items)
-        {
-            int cnt = 0;
-            foreach (var it in items) cnt += Delete(it.ID);
-            return cnt;
-        }
-
+        // Delete HangNhap by ID
         public static int Delete(int id)
         {
-            string sql = "DELETE FROM HangNhap WHERE ID=@id";
             using (var conn = DAOConnection.GetConnection())
-            using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@id", id);
-                if (conn.State == ConnectionState.Closed) conn.Open();
-                return cmd.ExecuteNonQuery();
+                string sql = "DELETE FROM HangNhap WHERE ID=@id";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", id);
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
+                }
             }
         }
     }
-
 }
