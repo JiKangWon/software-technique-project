@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace beauty_store.model
 {
@@ -26,10 +22,10 @@ namespace beauty_store.model
         public HangNhap(int id, PhieuNhapHang phieuNhap, HangHoa hangHoa, int soLuong, decimal donGiaNhap)
         {
             this.id = id;
-            this.PhieuNhap = phieuNhap ?? throw new ArgumentNullException(nameof(phieuNhap));
-            this.HangHoa = hangHoa ?? throw new ArgumentNullException(nameof(hangHoa));
-            this.SoLuong = soLuong;
-            this.DonGiaNhap = donGiaNhap;
+            this.phieuNhap = phieuNhap; // Cho phép null
+            this.hangHoa = hangHoa ?? throw new ArgumentNullException(nameof(hangHoa));
+            this.soLuong = soLuong;
+            this.donGiaNhap = donGiaNhap;
         }
 
         public int ID
@@ -41,7 +37,7 @@ namespace beauty_store.model
         public PhieuNhapHang PhieuNhap
         {
             get => phieuNhap;
-            set => phieuNhap = value ?? throw new ArgumentNullException(nameof(PhieuNhap));
+            set => phieuNhap = value; // Cho phép null
         }
 
         public HangHoa HangHoa

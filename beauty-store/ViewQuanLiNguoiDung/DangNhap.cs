@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using beauty_store.database;
 using beauty_store.model;
 using beauty_store.Style;
+using beauty_store.ViewQuanLiKho;
 using Guna.UI2.WinForms;
 
 namespace beauty_store.ViewQuanLiNguoiDung
@@ -22,6 +23,7 @@ namespace beauty_store.ViewQuanLiNguoiDung
             setBorderRadius();
             Style.Style.LocationCenter(this, panel1);
         }
+
         private void setBorderRadius()
         {
             guna2Elipse1.TargetControl = panel1;
@@ -49,21 +51,33 @@ namespace beauty_store.ViewQuanLiNguoiDung
                 MessageBox.Show("Mật khẩu không chính xác");
                 return;
             }
+
             NhanVien nv = NhanVienDAO.SelectById(nguoiDung.NguoiDungID);
-            if (nv.QuanLi != null)
+            if (nv == null)
             {
-                MessageBox.Show("Tính năng này chỉ dành cho quản lí");
+                MessageBox.Show("Không tìm thấy thông tin nhân viên tương ứng với tài khoản này. Vui lòng liên hệ quản lý.");
                 return;
             }
+
             txtUser.Text = "";
             txtPass.Text = "";
-            Home home = new Home(nv, this);
-            home.Show();
-            this.Hide();
+
+            if (nv.QuanLi == null) // Quản lý
+            {
+                Home home = new Home(nv, this);
+                home.Show();
+                this.Hide();
+            }
+            else // Nhân viên kho
+            {
+                formTrangChu trangChu = new formTrangChu(nv);
+                trangChu.Show();
+                this.Hide();
+            }
         }
+
         private void DangNhap_Load(object sender, EventArgs e)
         {
-
         }
 
         private void guna2Button1_Click(object sender, EventArgs e)
@@ -75,6 +89,7 @@ namespace beauty_store.ViewQuanLiNguoiDung
         {
             Exit();
         }
+
         public void Exit()
         {
             this.Close();
@@ -82,7 +97,6 @@ namespace beauty_store.ViewQuanLiNguoiDung
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
-
         }
     }
 }

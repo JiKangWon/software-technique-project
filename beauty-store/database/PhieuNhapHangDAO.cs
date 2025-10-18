@@ -8,7 +8,6 @@ namespace beauty_store.database
 {
     internal class PhieuNhapHangDAO
     {
-        // Select all PhieuNhap (with basic NhanVien info)
         public static List<PhieuNhapHang> SelectAll()
         {
             var list = new List<PhieuNhapHang>();
@@ -31,7 +30,7 @@ namespace beauty_store.database
                             {
                                 var nd = NguoiDungDAO.SelectById(r.GetInt32(r.GetOrdinal("NhanVienID")));
                                 if (nd != null)
-                                    nv = NhanVienDAO.SelectById(nd.NguoiDungID); // may be null if not present
+                                    nv = NhanVienDAO.SelectById(nd.NguoiDungID);
                             }
 
                             var phieu = new PhieuNhapHang(
@@ -48,7 +47,6 @@ namespace beauty_store.database
             return list;
         }
 
-        // Select by ID (and load chi tiết)
         public static PhieuNhapHang SelectById(int id)
         {
             using (var conn = DAOConnection.GetConnection())
@@ -76,9 +74,7 @@ namespace beauty_store.database
                                 r.IsDBNull(r.GetOrdinal("GhiChu")) ? null : r.GetString(r.GetOrdinal("GhiChu"))
                             );
 
-                            // Load chi tiết
-                            phieu = LoadChiTiet(phieu);
-                            return phieu;
+                            return LoadChiTiet(phieu);
                         }
                     }
                 }
@@ -86,23 +82,20 @@ namespace beauty_store.database
             return null;
         }
 
-        // Load chi tiết (HangNhap) for a PhieuNhapHang
         public static PhieuNhapHang LoadChiTiet(PhieuNhapHang p)
         {
             if (p == null) return null;
-            p = p ?? throw new ArgumentNullException(nameof(p));
             var list = HangNhapDAO.SelectByPhieuNhapId(p.ID);
-            // Assign PhieuNhap property for each HangNhap to point to p
             foreach (var hn in list) hn.PhieuNhap = p;
-            // We don't have a collection field inside PhieuNhapHang model by default; if you want one, add it.
-            // For convenience, return p (the caller can keep list separately).
             return p;
         }
 
-        // Insert PhieuNhap only (no chi tiết)
         public static int Insert(PhieuNhapHang pnh)
         {
             if (pnh == null) throw new ArgumentNullException(nameof(pnh));
+            if (pnh.NhanVien == null) throw new ArgumentNullException(nameof(pnh.NhanVien), "Nhân viên không được null");
+            if (pnh.NhanVien.NguoiDung == null) throw new ArgumentNullException(nameof(pnh.NhanVien.NguoiDung), "Thông tin người dùng của nhân viên không được null");
+
             using (var conn = DAOConnection.GetConnection())
             {
                 string sql = @"INSERT INTO Phieu_Nhap_Hang (NhanVienID, NgayNhap, GhiChu)
@@ -121,10 +114,12 @@ namespace beauty_store.database
             }
         }
 
-        // Update PhieuNhap
         public static int Update(PhieuNhapHang pnh)
         {
             if (pnh == null) throw new ArgumentNullException(nameof(pnh));
+            if (pnh.NhanVien == null) throw new ArgumentNullException(nameof(pnh.NhanVien), "Nhân viên không được null");
+            if (pnh.NhanVien.NguoiDung == null) throw new ArgumentNullException(nameof(pnh.NhanVien.NguoiDung), "Thông tin người dùng của nhân viên không được null");
+
             using (var conn = DAOConnection.GetConnection())
             {
                 string sql = @"UPDATE Phieu_Nhap_Hang
@@ -142,7 +137,6 @@ namespace beauty_store.database
             }
         }
 
-        // Delete PhieuNhap (cần xóa chi tiết trước hoặc dùng cascade)
         public static int Delete(int id)
         {
             using (var conn = DAOConnection.GetConnection())
@@ -152,14 +146,12 @@ namespace beauty_store.database
                 {
                     try
                     {
-                        // delete chi tiết
                         using (var cmd = new SqlCommand("DELETE FROM HangNhap WHERE PhieuNhap_ID = @id", conn, tx))
                         {
                             cmd.Parameters.AddWithValue("@id", id);
                             cmd.ExecuteNonQuery();
                         }
 
-                        // delete phiếu
                         using (var cmd = new SqlCommand("DELETE FROM Phieu_Nhap_Hang WHERE ID = @id", conn, tx))
                         {
                             cmd.Parameters.AddWithValue("@id", id);
@@ -177,10 +169,11 @@ namespace beauty_store.database
             }
         }
 
-        // Insert PhieuNhap + HangNhap list transactionally and update HangHoa.SoLuongTon
         public static int InsertWithDetails(PhieuNhapHang phieu, List<HangNhap> chiTiet)
         {
-            if (phieu == null) throw new ArgumentNullException(nameof(phieu));
+            if (phieu == null) throw new ArgumentNullException(nameof(phieu), "Phiếu nhập không được null");
+            if (phieu.NhanVien == null) throw new ArgumentNullException(nameof(phieu.NhanVien), "Nhân viên không được null");
+            if (phieu.NhanVien.NguoiDung == null) throw new ArgumentNullException(nameof(phieu.NhanVien.NguoiDung), "Thông tin người dùng của nhân viên không được null");
             if (chiTiet == null) chiTiet = new List<HangNhap>();
 
             using (var conn = DAOConnection.GetConnection())
@@ -190,7 +183,6 @@ namespace beauty_store.database
                 {
                     try
                     {
-                        // Insert Phieu
                         using (var cmd = new SqlCommand(@"
 INSERT INTO Phieu_Nhap_Hang (NhanVienID, NgayNhap, GhiChu)
 VALUES (@nv, @ngay, @ghi);
@@ -202,14 +194,12 @@ SELECT CAST(SCOPE_IDENTITY() AS int);", conn, tx))
                             phieu.ID = Convert.ToInt32(cmd.ExecuteScalar());
                         }
 
-                        // Insert chi tiết + update tồn kho
                         foreach (var item in chiTiet)
                         {
                             using (var cmd = new SqlCommand(@"
                                 INSERT INTO HangNhap (PhieuNhap_ID, HangID, SoLuong, DonGiaNhap)
                                 VALUES (@phieu, @hang, @sl, @dg);
-                                SELECT CAST(SCOPE_IDENTITY() AS int);", 
-                                conn, tx))
+                                SELECT CAST(SCOPE_IDENTITY() AS int);", conn, tx))
                             {
                                 cmd.Parameters.AddWithValue("@phieu", phieu.ID);
                                 cmd.Parameters.AddWithValue("@hang", item.HangHoa.HangID);
@@ -219,7 +209,6 @@ SELECT CAST(SCOPE_IDENTITY() AS int);", conn, tx))
                                 item.ID = newId;
                             }
 
-                            // update stock
                             using (var cmd = new SqlCommand("UPDATE HangHoa SET SoLuongTon = SoLuongTon + @sl WHERE HangID = @hang", conn, tx))
                             {
                                 cmd.Parameters.AddWithValue("@sl", item.SoLuong);

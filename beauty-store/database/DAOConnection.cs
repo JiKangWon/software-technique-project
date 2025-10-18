@@ -15,7 +15,7 @@ namespace beauty_store.database
         {
             SqlConnection connection = null;
             try{
-                string connectionString = @"Data Source=LAPTOP-MRP876OS\SQLEXPRESS;Initial Catalog=CNPM;Integrated Security=True;TrustServerCertificate=True";
+                string connectionString = @"Data Source=LAPTOP-R1KLLL7N;Database=CNPM;Persist Security Info=True;User ID=sa;Password=hoangtam;MultipleActiveResultSets=True;TrustServerCertificate=True";
                 connection = new SqlConnection(connectionString);
             }
             catch(Exception e){

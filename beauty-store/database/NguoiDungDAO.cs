@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Data.SqlClient;
 using beauty_store.model;
 
@@ -8,7 +7,6 @@ namespace beauty_store.database
 {
     internal class NguoiDungDAO
     {
-        // Lấy tất cả người dùng (chỉ những bản ghi chưa bị xóa)
         public static List<NguoiDung> SelectAll()
         {
             List<NguoiDung> arrNguoiDung = new List<NguoiDung>();
@@ -31,7 +29,6 @@ namespace beauty_store.database
             return arrNguoiDung;
         }
 
-        // Lấy theo ID (chỉ khi isDeleted = 0)
         public static NguoiDung SelectById(int id)
         {
             NguoiDung nd = null;
@@ -54,7 +51,6 @@ namespace beauty_store.database
             return nd;
         }
 
-        // Lấy theo username (chỉ khi isDeleted = 0)
         public static NguoiDung SelectByUsername(string username)
         {
             NguoiDung nd = null;
@@ -77,7 +73,6 @@ namespace beauty_store.database
             return nd;
         }
 
-        // Thêm 1 người dùng -> trả về NguoiDungID mới (SCOPE_IDENTITY)
         public static int Insert(NguoiDung nd)
         {
             if (nd == null) throw new ArgumentNullException(nameof(nd));
@@ -109,7 +104,6 @@ SELECT CAST(SCOPE_IDENTITY() AS int);";
             }
         }
 
-        // Thêm nhiều người dùng
         public static int Insert(List<NguoiDung> arrNguoiDung)
         {
             if (arrNguoiDung == null) return 0;
@@ -122,7 +116,6 @@ SELECT CAST(SCOPE_IDENTITY() AS int);";
             return count;
         }
 
-        // Cập nhật toàn bộ (cả MK)
         public static int Update(NguoiDung nd)
         {
             if (nd == null) throw new ArgumentNullException(nameof(nd));
@@ -160,7 +153,6 @@ WHERE NguoiDungID = @Id";
             }
         }
 
-        // Cập nhật không thay đổi mật khẩu (MK)
         public static int UpdateWithoutPassword(NguoiDung nd)
         {
             if (nd == null) throw new ArgumentNullException(nameof(nd));
@@ -170,7 +162,7 @@ WHERE NguoiDungID = @Id";
                 string sql = @"
 UPDATE NGUOIDUNG
 SET HoTen = @HoTen,
-    GioTinh = @GioiTinh,
+    GioiTinh = @GioiTinh,
     NgSinh = @NgSinh,
     DiaChi = @DiaChi,
     SDT = @SDT,
@@ -196,14 +188,12 @@ WHERE NguoiDungID = @Id";
             }
         }
 
-        // Soft-delete theo object (set isDeleted = 1)
         public static int Delete(NguoiDung nd)
         {
             if (nd == null) throw new ArgumentNullException(nameof(nd));
             return SoftDelete(nd.NguoiDungID);
         }
 
-        // Soft-delete nhiều người dùng
         public static int Delete(List<NguoiDung> arrNguoiDung)
         {
             if (arrNguoiDung == null) return 0;
@@ -215,7 +205,6 @@ WHERE NguoiDungID = @Id";
             return count;
         }
 
-        // Soft-delete theo id (isDeleted = 1)
         public static int SoftDelete(int id)
         {
             using (SqlConnection connection = DAOConnection.GetConnection())
@@ -230,7 +219,6 @@ WHERE NguoiDungID = @Id";
             }
         }
 
-        // (Tùy chọn) Xóa thật sự khỏi DB — dùng cẩn trọng
         public static int HardDelete(int id)
         {
             using (SqlConnection connection = DAOConnection.GetConnection())
@@ -245,7 +233,6 @@ WHERE NguoiDungID = @Id";
             }
         }
 
-        // --- Helper: ánh xạ SqlDataReader -> NguoiDung ---
         private static NguoiDung MapReaderToNguoiDung(SqlDataReader reader)
         {
             int id = reader.GetInt32(reader.GetOrdinal("NguoiDungID"));
@@ -282,7 +269,6 @@ WHERE NguoiDungID = @Id";
             int ordIsDeleted = reader.GetOrdinal("isDeleted");
             if (!reader.IsDBNull(ordIsDeleted))
             {
-                // SQL Server BIT -> bool via Convert.ToBoolean
                 isDeleted = Convert.ToBoolean(reader.GetValue(ordIsDeleted));
             }
 

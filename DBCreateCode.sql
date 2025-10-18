@@ -179,3 +179,14 @@ ALTER TABLE dbo.HangHoa
 	ADD CONSTRAINT FK_HangHoa_LoaiHang
 		FOREIGN KEY (LoaiHangID) REFERENCES LoaiHang(LoaiHangID)
 GO
+CREATE TABLE Audit_HangHoa (
+    AuditID INT IDENTITY PRIMARY KEY,
+    HangID INT NOT NULL,
+    ActionType NVARCHAR(10) NOT NULL, -- UPDATE/ADJUST
+    ActionTime DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    ActionBy NVARCHAR(200) NULL,      -- user login
+    OldSoLuong INT NULL,
+    NewSoLuong INT NULL,
+    LyDo NVARCHAR(300) NULL
+);
+GO

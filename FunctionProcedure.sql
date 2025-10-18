@@ -1,4 +1,5 @@
-﻿
+﻿USE CNPM
+Go
 -- Transaction Audit Nhan Vien
 CREATE TABLE Audit_NhanVien (
     AuditID INT IDENTITY PRIMARY KEY,
@@ -93,4 +94,101 @@ RETURN
     FROM NguoiDung nd
     INNER JOIN NhanVien nv ON nd.NguoiDungID = nv.NhanVienID
 );
+GO
+
+-- Trigger audit cho HangHoa (khi update SoLuongTon)
+CREATE TRIGGER trg_Audit_HangHoa
+ON HangHoa
+AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @user NVARCHAR(200) = SUSER_SNAME();
+
+    INSERT INTO Audit_HangHoa (HangID, ActionType, ActionBy, OldSoLuong, NewSoLuong)
+    SELECT i.HangID, 'UPDATE', @user, d.SoLuongTon, i.SoLuongTon
+    FROM inserted i
+    JOIN deleted d ON i.HangID = d.HangID
+    WHERE i.SoLuongTon <> d.SoLuongTon;  -- chỉ audit nếu SL thay đổi
+END;
+GO
+
+-- Procedure điều chỉnh tồn kho 
+CREATE PROCEDURE sp_AdjustTonKho
+    @HangID INT,
+    @NewSoLuong INT,
+    @LyDo NVARCHAR(300)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        BEGIN TRAN;
+
+        DECLARE @OldSoLuong INT;
+        SELECT @OldSoLuong = SoLuongTon FROM HangHoa WHERE HangID = @HangID;
+
+        UPDATE HangHoa
+        SET SoLuongTon = @NewSoLuong
+        WHERE HangID = @HangID;
+
+        INSERT INTO Audit_HangHoa (HangID, ActionType, ActionBy, OldSoLuong, NewSoLuong, LyDo)
+        VALUES (@HangID, 'ADJUST', SUSER_SNAME(), @OldSoLuong, @NewSoLuong, @LyDo);
+
+        COMMIT TRAN;
+    END TRY
+    BEGIN CATCH
+        IF XACT_STATE() <> 0 ROLLBACK TRAN;
+        THROW;
+    END CATCH
+END;
+GO
+
+-- Function lấy hàng sắp hết 
+CREATE FUNCTION fn_GetHangSapHet()
+RETURNS TABLE
+AS
+RETURN
+(
+    SELECT h.HangID, h.TenHang, h.SoLuongTon, ncc.Ten AS NCC
+    FROM HangHoa h
+    INNER JOIN NhaCungCap ncc ON h.NCCID = ncc.NCCID
+    WHERE h.SoLuongTon <= 10
+);
+GO
+
+-- Function lấy hàng sắp hết hạn 
+CREATE FUNCTION fn_GetHangSapHetHan()
+RETURNS TABLE
+AS
+RETURN
+(
+    SELECT h.HangID, h.TenHang, h.HSD, ncc.Ten AS NCC
+    FROM HangHoa h
+    INNER JOIN NhaCungCap ncc ON h.NCCID = ncc.NCCID
+    WHERE h.HSD IS NOT NULL AND h.HSD <= DATEADD(DAY, 30, CAST(GETDATE() AS DATE))
+);
+GO
+
+-- Procedure thống kê kho 
+CREATE PROCEDURE sp_ThongKeKho
+    @NCCID INT = NULL,
+    @LoaiHangID INT = NULL,
+    @TuNgay DATE = NULL,
+    @DenNgay DATE = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT h.HangID, h.TenHang, lh.TenLoaiHang, h.SoLuongTon, h.GiaNhap, h.GiaBan,
+           (h.SoLuongTon * h.GiaNhap) AS GiaTriTon
+    FROM HangHoa h
+    LEFT JOIN LoaiHang lh ON h.LoaiHangID = lh.LoaiHangID
+    LEFT JOIN NhaCungCap ncc ON h.NCCID = ncc.NCCID
+    LEFT JOIN HangNhap hn ON h.HangID = hn.HangID
+    LEFT JOIN Phieu_Nhap_Hang p ON hn.PhieuNhap_ID = p.ID 
+        AND (@TuNgay IS NULL OR p.NgayNhap >= @TuNgay)
+        AND (@DenNgay IS NULL OR p.NgayNhap <= @DenNgay)
+    WHERE (@NCCID IS NULL OR h.NCCID = @NCCID)
+      AND (@LoaiHangID IS NULL OR h.LoaiHangID = @LoaiHangID);
+END;
 GO

@@ -52,6 +52,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="database\AuditHangHoaDAO.cs" />
     <Compile Include="database\CTHDDAO.cs" />
     <Compile Include="database\DAOConnection.cs" />
     <Compile Include="database\HangHoaDAO.cs" />
@@ -63,9 +64,40 @@
     <Compile Include="database\NhaCungCapDAO.cs" />
     <Compile Include="database\NhanVienDAO.cs" />
     <Compile Include="database\PhieuNhapHangDAO.cs" />
+    <Compile Include="model\AuditHangHoa.cs" />
     <Compile Include="model\GiamGia.cs" />
     <Compile Include="Style\Style.cs" />
     <Compile Include="util\Encryption.cs" />
+    <Compile Include="viewquanlikho\formCanhBaoHetHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="viewquanlikho\formCanhBaoHetHang.Designer.cs">
+      <DependentUpon>formCanhBaoHetHang.cs</DependentUpon>
+    </Compile>
+    <Compile Include="viewquanlikho\formDieuChinhTonKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="viewquanlikho\formDieuChinhTonKho.Designer.cs">
+      <DependentUpon>formDieuChinhTonKho.cs</DependentUpon>
+    </Compile>
+    <Compile Include="viewquanlikho\formNhapHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="viewquanlikho\formNhapHang.Designer.cs">
+      <DependentUpon>formNhapHang.cs</DependentUpon>
+    </Compile>
+    <Compile Include="viewquanlikho\formThongKeKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="viewquanlikho\formThongKeKho.Designer.cs">
+      <DependentUpon>formThongKeKho.cs</DependentUpon>
+    </Compile>
+    <Compile Include="viewquanlikho\formTrangChu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="viewquanlikho\formTrangChu.Designer.cs">
+      <DependentUpon>formTrangChu.cs</DependentUpon>
+    </Compile>
     <Compile Include="ViewQuanLiNguoiDung\DangNhap.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -120,6 +152,21 @@
     <Compile Include="ViewQuanLiNguoiDung\ThemNhanVien.Designer.cs">
       <DependentUpon>ThemNhanVien.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="viewquanlikho\formCanhBaoHetHang.resx">
+      <DependentUpon>formCanhBaoHetHang.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="viewquanlikho\formDieuChinhTonKho.resx">
+      <DependentUpon>formDieuChinhTonKho.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="viewquanlikho\formNhapHang.resx">
+      <DependentUpon>formNhapHang.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="viewquanlikho\formThongKeKho.resx">
+      <DependentUpon>formThongKeKho.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="viewquanlikho\formTrangChu.resx">
+      <DependentUpon>formTrangChu.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ViewQuanLiNguoiDung\DangNhap.resx">
       <DependentUpon>DangNhap.cs</DependentUpon>
     </EmbeddedResource>
