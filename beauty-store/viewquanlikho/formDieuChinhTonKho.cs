@@ -67,5 +67,7 @@ namespace beauty_store.ViewQuanLiKho
                 dgvLichSuDieuChinh.Rows.Add(a.HangID, hang?.TenHang, a.OldSoLuong, a.NewSoLuong, a.LyDo, a.ActionTime.ToShortDateString(), a.ActionBy);
             }
         }
+
+
     }
 }

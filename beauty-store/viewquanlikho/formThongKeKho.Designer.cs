@@ -15,10 +15,6 @@ namespace beauty_store.ViewQuanLiKho
         private ComboBox cbNhaCungCap;
         private Label lblLoaiHang;
         private ComboBox cbLoaiHang;
-        private Label lblTuNgay;
-        private DateTimePicker dtpTuNgay;
-        private Label lblDenNgay;
-        private DateTimePicker dtpDenNgay;
         private Button btnThongKe;
         private Button btnLamMoi;
         private DataGridView dgvThongKe;
@@ -47,14 +43,11 @@ namespace beauty_store.ViewQuanLiKho
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pnlFilter = new System.Windows.Forms.Panel();
+            this.btnXuatFile = new System.Windows.Forms.Button();
             this.lblNCC = new System.Windows.Forms.Label();
             this.cbNhaCungCap = new System.Windows.Forms.ComboBox();
             this.lblLoaiHang = new System.Windows.Forms.Label();
             this.cbLoaiHang = new System.Windows.Forms.ComboBox();
-            this.lblTuNgay = new System.Windows.Forms.Label();
-            this.dtpTuNgay = new System.Windows.Forms.DateTimePicker();
-            this.lblDenNgay = new System.Windows.Forms.Label();
-            this.dtpDenNgay = new System.Windows.Forms.DateTimePicker();
             this.btnThongKe = new System.Windows.Forms.Button();
             this.btnLamMoi = new System.Windows.Forms.Button();
             this.dgvThongKe = new System.Windows.Forms.DataGridView();
@@ -97,20 +90,30 @@ namespace beauty_store.ViewQuanLiKho
             // 
             this.pnlFilter.BackColor = System.Drawing.Color.White;
             this.pnlFilter.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlFilter.Controls.Add(this.btnXuatFile);
             this.pnlFilter.Controls.Add(this.lblNCC);
             this.pnlFilter.Controls.Add(this.cbNhaCungCap);
             this.pnlFilter.Controls.Add(this.lblLoaiHang);
             this.pnlFilter.Controls.Add(this.cbLoaiHang);
-            this.pnlFilter.Controls.Add(this.lblTuNgay);
-            this.pnlFilter.Controls.Add(this.dtpTuNgay);
-            this.pnlFilter.Controls.Add(this.lblDenNgay);
-            this.pnlFilter.Controls.Add(this.dtpDenNgay);
             this.pnlFilter.Controls.Add(this.btnThongKe);
             this.pnlFilter.Controls.Add(this.btnLamMoi);
             this.pnlFilter.Location = new System.Drawing.Point(30, 90);
             this.pnlFilter.Name = "pnlFilter";
             this.pnlFilter.Size = new System.Drawing.Size(1070, 103);
             this.pnlFilter.TabIndex = 1;
+            // 
+            // btnXuatFile
+            // 
+            this.btnXuatFile.BackColor = System.Drawing.Color.PowderBlue;
+            this.btnXuatFile.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnXuatFile.ForeColor = System.Drawing.Color.White;
+            this.btnXuatFile.Location = new System.Drawing.Point(946, 20);
+            this.btnXuatFile.Name = "btnXuatFile";
+            this.btnXuatFile.Size = new System.Drawing.Size(119, 50);
+            this.btnXuatFile.TabIndex = 10;
+            this.btnXuatFile.Text = "Xuất File";
+            this.btnXuatFile.UseVisualStyleBackColor = false;
+            this.btnXuatFile.Click += new System.EventHandler(this.btnXuatFile_Click);
             // 
             // lblNCC
             // 
@@ -146,48 +149,14 @@ namespace beauty_store.ViewQuanLiKho
             this.cbLoaiHang.Size = new System.Drawing.Size(180, 31);
             this.cbLoaiHang.TabIndex = 3;
             // 
-            // lblTuNgay
-            // 
-            this.lblTuNgay.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblTuNgay.Location = new System.Drawing.Point(654, 24);
-            this.lblTuNgay.Name = "lblTuNgay";
-            this.lblTuNgay.Size = new System.Drawing.Size(100, 23);
-            this.lblTuNgay.TabIndex = 4;
-            this.lblTuNgay.Text = "Từ ngày:";
-            // 
-            // dtpTuNgay
-            // 
-            this.dtpTuNgay.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpTuNgay.Location = new System.Drawing.Point(760, 18);
-            this.dtpTuNgay.Name = "dtpTuNgay";
-            this.dtpTuNgay.Size = new System.Drawing.Size(120, 30);
-            this.dtpTuNgay.TabIndex = 5;
-            // 
-            // lblDenNgay
-            // 
-            this.lblDenNgay.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblDenNgay.Location = new System.Drawing.Point(654, 65);
-            this.lblDenNgay.Name = "lblDenNgay";
-            this.lblDenNgay.Size = new System.Drawing.Size(100, 23);
-            this.lblDenNgay.TabIndex = 6;
-            this.lblDenNgay.Text = "Đến ngày:";
-            // 
-            // dtpDenNgay
-            // 
-            this.dtpDenNgay.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpDenNgay.Location = new System.Drawing.Point(760, 58);
-            this.dtpDenNgay.Name = "dtpDenNgay";
-            this.dtpDenNgay.Size = new System.Drawing.Size(120, 30);
-            this.dtpDenNgay.TabIndex = 7;
-            // 
             // btnThongKe
             // 
             this.btnThongKe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(204)))), ((int)(((byte)(113)))));
             this.btnThongKe.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThongKe.ForeColor = System.Drawing.Color.White;
-            this.btnThongKe.Location = new System.Drawing.Point(921, 14);
+            this.btnThongKe.Location = new System.Drawing.Point(663, 21);
             this.btnThongKe.Name = "btnThongKe";
-            this.btnThongKe.Size = new System.Drawing.Size(129, 35);
+            this.btnThongKe.Size = new System.Drawing.Size(119, 49);
             this.btnThongKe.TabIndex = 8;
             this.btnThongKe.Text = "📈 Thống kê";
             this.btnThongKe.UseVisualStyleBackColor = false;
@@ -198,13 +167,13 @@ namespace beauty_store.ViewQuanLiKho
             this.btnLamMoi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(76)))), ((int)(((byte)(60)))));
             this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLamMoi.ForeColor = System.Drawing.Color.White;
-            this.btnLamMoi.Location = new System.Drawing.Point(921, 58);
+            this.btnLamMoi.Location = new System.Drawing.Point(802, 21);
             this.btnLamMoi.Name = "btnLamMoi";
-            this.btnLamMoi.Size = new System.Drawing.Size(129, 35);
+            this.btnLamMoi.Size = new System.Drawing.Size(119, 49);
             this.btnLamMoi.TabIndex = 9;
             this.btnLamMoi.Text = "🔄 Làm mới";
             this.btnLamMoi.UseVisualStyleBackColor = false;
-            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click_1);
+            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
             // dgvThongKe
             // 
@@ -323,5 +292,7 @@ namespace beauty_store.ViewQuanLiKho
 
         }
         #endregion
+
+        private Button btnXuatFile;
     }
 }

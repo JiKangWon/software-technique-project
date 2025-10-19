@@ -96,18 +96,19 @@ namespace beauty_store.database
         }
 
         // Insert HangHoa
+        // Trong HangHoaDAO.cs
         public static HangHoa Insert(HangHoa hh)
         {
             if (hh == null) throw new ArgumentNullException(nameof(hh));
             using (var conn = DAOConnection.GetConnection())
             {
                 string sql = @"INSERT INTO HangHoa (TenHang, LoaiHangID, NCCID, DVT, HSD, GiaNhap, GiaBan, SoLuongTon, GhiChu)
-                               VALUES (@ten, @loai, @ncc, @dvt, @hsd, @gn, @gb, @slt, @gc);
-                               SELECT CAST(SCOPE_IDENTITY() AS int);";
+                       VALUES (@ten, @loai, @ncc, @dvt, @hsd, @gn, @gb, @slt, @gc);
+                       SELECT CAST(SCOPE_IDENTITY() AS int);";
                 using (var cmd = new SqlCommand(sql, conn))
                 {
                     cmd.Parameters.AddWithValue("@ten", hh.TenHang);
-                    cmd.Parameters.AddWithValue("@loai", (object)hh.LoaiHang?.LoaiHangID ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@loai", (object)hh.LoaiHang?.LoaiHangID ?? DBNull.Value); // Thêm xử lý LoaiHangID
                     cmd.Parameters.AddWithValue("@ncc", hh.NhaCungCap.NCCID);
                     cmd.Parameters.AddWithValue("@dvt", (object)hh.DVT ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@hsd", (object)hh.HSD ?? DBNull.Value);
@@ -117,8 +118,8 @@ namespace beauty_store.database
                     cmd.Parameters.AddWithValue("@gc", (object)hh.GhiChu ?? DBNull.Value);
                     conn.Open();
                     int newId = Convert.ToInt32(cmd.ExecuteScalar());
-                    hh.HangID = newId; // Cập nhật HangID cho đối tượng
-                    return hh; // Trả về HangHoa đã cập nhật
+                    hh.HangID = newId; 
+                    return hh;
                 }
             }
         }

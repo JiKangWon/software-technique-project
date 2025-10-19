@@ -19,6 +19,7 @@ namespace beauty_store.ViewQuanLiKho
             InitializeComponent();
             currentNhanVien = nhanVien;
             LoadNhaCungCap();
+            LoadLoaiHang();
             dtpNgayNhap.Value = DateTime.Now;
         }
 
@@ -30,11 +31,19 @@ namespace beauty_store.ViewQuanLiKho
             cbNhaCungCap.ValueMember = "NCCID";
         }
 
+        private void LoadLoaiHang()
+        {
+            var lhs = LoaiHangDAO.SelectAll();
+            cbLoaiHang.DataSource = lhs;
+            cbLoaiHang.DisplayMember = "TenLoaiHang";
+            cbLoaiHang.ValueMember = "LoaiHangID";
+        }
+
         private void btnThem_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txtMaSP.Text) || string.IsNullOrEmpty(txtTenSP.Text) || nudSoLuong.Value <= 0)
+            if (string.IsNullOrEmpty(txtMaSP.Text) || string.IsNullOrEmpty(txtTenSP.Text) || nudSoLuong.Value <= 0 || cbLoaiHang.SelectedIndex < 0)
             {
-                MessageBox.Show("Vui lòng nhập đầy đủ thông tin!");
+                MessageBox.Show("Vui lòng nhập đầy đủ thông tin, bao gồm loại hàng!");
                 return;
             }
 
@@ -53,33 +62,42 @@ namespace beauty_store.ViewQuanLiKho
             }
 
             HangHoa hang = HangHoaDAO.SelectById(maSP);
+            LoaiHang loaiHang = (LoaiHang)cbLoaiHang.SelectedItem; // Khai báo và gán giá trị tại đây
+
             if (hang == null)
             {
-          
+                // Tạo mới HangHoa và chèn vào CSDL
                 hang = new HangHoa(
-                    0, 
+                    0, // HangID sẽ được tự động gán sau khi insert
                     txtTenSP.Text,
                     (NhaCungCap)cbNhaCungCap.SelectedItem,
                     giaNhap,
-                    0, 
-                    0, 
-                    null, 
-                    null, 
+                    0, // GiaBan mặc định
+                    0, // SoLuongTon mặc định
+                    loaiHang,
+                    null, // DVT
                     dtpHSD.Value,
                     txtGhiChu.Text
                 );
-                hang = HangHoaDAO.Insert(hang); 
+                hang = HangHoaDAO.Insert(hang); // Lấy HangHoa đã chèn với HangID mới
+            }
+            else
+            {
+                // Nếu HangHoa đã tồn tại, cập nhật LoaiHang nếu cần (tùy chọn)
+                hang.LoaiHang = loaiHang;
+                HangHoaDAO.Update(hang); // Giả sử có phương thức Update
             }
 
             var hn = new HangNhap(0, null, hang, (int)nudSoLuong.Value, giaNhap);
             chiTietTam.Add(hn);
 
-            dgvChiTietNhap.Rows.Add(txtMaSP.Text, txtTenSP.Text, nudSoLuong.Value, txtGiaNhap.Text, dtpNgayNhap.Value.ToShortDateString(), dtpHSD.Value.ToShortDateString(), txtGhiChu.Text);
+            dgvChiTietNhap.Rows.Add(txtMaSP.Text, txtTenSP.Text, loaiHang.TenLoaiHang, nudSoLuong.Value, txtGiaNhap.Text, dtpNgayNhap.Value.ToShortDateString(), dtpHSD.Value.ToShortDateString(), txtGhiChu.Text);
 
             decimal tong = chiTietTam.Sum(it => it.SoLuong * it.DonGiaNhap);
             lblTongTien.Text = $"Tổng giá trị nhập: {tong:N0} VNĐ";
 
             txtMaSP.Clear(); txtTenSP.Clear(); nudSoLuong.Value = 1; txtGiaNhap.Clear(); txtGhiChu.Clear();
+            cbLoaiHang.SelectedIndex = -1; // Reset ComboBox LoaiHang
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
@@ -108,7 +126,7 @@ namespace beauty_store.ViewQuanLiKho
             txtGhiChu.Clear();
             dtpHSD.Value = DateTime.Now;
             cbNhaCungCap.SelectedIndex = -1;
-
+            cbLoaiHang.SelectedIndex = -1;
         }
     }
 }

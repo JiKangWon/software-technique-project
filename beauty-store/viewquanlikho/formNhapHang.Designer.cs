@@ -87,6 +87,8 @@ namespace beauty_store.ViewQuanLiKho
             this.HSD = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.GhiChu = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblTongTien = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.cbLoaiHang = new System.Windows.Forms.ComboBox();
             this.pnlHeader.SuspendLayout();
             this.pnlThongTin.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudSoLuong)).BeginInit();
@@ -119,6 +121,8 @@ namespace beauty_store.ViewQuanLiKho
             // 
             this.pnlThongTin.BackColor = System.Drawing.Color.White;
             this.pnlThongTin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlThongTin.Controls.Add(this.cbLoaiHang);
+            this.pnlThongTin.Controls.Add(this.label1);
             this.pnlThongTin.Controls.Add(this.lblNCC);
             this.pnlThongTin.Controls.Add(this.cbNhaCungCap);
             this.pnlThongTin.Controls.Add(this.lblMaSP);
@@ -143,7 +147,7 @@ namespace beauty_store.ViewQuanLiKho
             // lblNCC
             // 
             this.lblNCC.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblNCC.Location = new System.Drawing.Point(30, 25);
+            this.lblNCC.Location = new System.Drawing.Point(15, 23);
             this.lblNCC.Name = "lblNCC";
             this.lblNCC.Size = new System.Drawing.Size(100, 23);
             this.lblNCC.TabIndex = 0;
@@ -159,7 +163,7 @@ namespace beauty_store.ViewQuanLiKho
             // lblMaSP
             // 
             this.lblMaSP.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblMaSP.Location = new System.Drawing.Point(370, 25);
+            this.lblMaSP.Location = new System.Drawing.Point(355, 27);
             this.lblMaSP.Name = "lblMaSP";
             this.lblMaSP.Size = new System.Drawing.Size(100, 23);
             this.lblMaSP.TabIndex = 2;
@@ -167,7 +171,7 @@ namespace beauty_store.ViewQuanLiKho
             // 
             // txtMaSP
             // 
-            this.txtMaSP.Location = new System.Drawing.Point(440, 20);
+            this.txtMaSP.Location = new System.Drawing.Point(461, 20);
             this.txtMaSP.Name = "txtMaSP";
             this.txtMaSP.Size = new System.Drawing.Size(120, 30);
             this.txtMaSP.TabIndex = 3;
@@ -175,9 +179,9 @@ namespace beauty_store.ViewQuanLiKho
             // lblTenSP
             // 
             this.lblTenSP.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblTenSP.Location = new System.Drawing.Point(720, 25);
+            this.lblTenSP.Location = new System.Drawing.Point(700, 23);
             this.lblTenSP.Name = "lblTenSP";
-            this.lblTenSP.Size = new System.Drawing.Size(100, 23);
+            this.lblTenSP.Size = new System.Drawing.Size(134, 23);
             this.lblTenSP.TabIndex = 4;
             this.lblTenSP.Text = "Tên sản phẩm:";
             // 
@@ -191,7 +195,7 @@ namespace beauty_store.ViewQuanLiKho
             // lblSoLuong
             // 
             this.lblSoLuong.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblSoLuong.Location = new System.Drawing.Point(30, 70);
+            this.lblSoLuong.Location = new System.Drawing.Point(15, 70);
             this.lblSoLuong.Name = "lblSoLuong";
             this.lblSoLuong.Size = new System.Drawing.Size(100, 23);
             this.lblSoLuong.TabIndex = 6;
@@ -222,7 +226,7 @@ namespace beauty_store.ViewQuanLiKho
             // lblGiaNhap
             // 
             this.lblGiaNhap.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblGiaNhap.Location = new System.Drawing.Point(370, 70);
+            this.lblGiaNhap.Location = new System.Drawing.Point(355, 70);
             this.lblGiaNhap.Name = "lblGiaNhap";
             this.lblGiaNhap.Size = new System.Drawing.Size(100, 23);
             this.lblGiaNhap.TabIndex = 8;
@@ -230,7 +234,7 @@ namespace beauty_store.ViewQuanLiKho
             // 
             // txtGiaNhap
             // 
-            this.txtGiaNhap.Location = new System.Drawing.Point(440, 65);
+            this.txtGiaNhap.Location = new System.Drawing.Point(461, 56);
             this.txtGiaNhap.Name = "txtGiaNhap";
             this.txtGiaNhap.Size = new System.Drawing.Size(120, 30);
             this.txtGiaNhap.TabIndex = 9;
@@ -238,9 +242,9 @@ namespace beauty_store.ViewQuanLiKho
             // lblNgayNhap
             // 
             this.lblNgayNhap.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblNgayNhap.Location = new System.Drawing.Point(720, 70);
+            this.lblNgayNhap.Location = new System.Drawing.Point(700, 70);
             this.lblNgayNhap.Name = "lblNgayNhap";
-            this.lblNgayNhap.Size = new System.Drawing.Size(100, 23);
+            this.lblNgayNhap.Size = new System.Drawing.Size(114, 23);
             this.lblNgayNhap.TabIndex = 10;
             this.lblNgayNhap.Text = "Ngày nhập:";
             // 
@@ -254,9 +258,9 @@ namespace beauty_store.ViewQuanLiKho
             // lblHSD
             // 
             this.lblHSD.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblHSD.Location = new System.Drawing.Point(30, 115);
+            this.lblHSD.Location = new System.Drawing.Point(15, 115);
             this.lblHSD.Name = "lblHSD";
-            this.lblHSD.Size = new System.Drawing.Size(100, 23);
+            this.lblHSD.Size = new System.Drawing.Size(129, 23);
             this.lblHSD.TabIndex = 12;
             this.lblHSD.Text = "Hạn sử dụng:";
             // 
@@ -270,7 +274,7 @@ namespace beauty_store.ViewQuanLiKho
             // lblGhiChu
             // 
             this.lblGhiChu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblGhiChu.Location = new System.Drawing.Point(370, 115);
+            this.lblGhiChu.Location = new System.Drawing.Point(355, 113);
             this.lblGhiChu.Name = "lblGhiChu";
             this.lblGhiChu.Size = new System.Drawing.Size(100, 23);
             this.lblGhiChu.TabIndex = 14;
@@ -278,9 +282,9 @@ namespace beauty_store.ViewQuanLiKho
             // 
             // txtGhiChu
             // 
-            this.txtGhiChu.Location = new System.Drawing.Point(440, 110);
+            this.txtGhiChu.Location = new System.Drawing.Point(461, 110);
             this.txtGhiChu.Name = "txtGhiChu";
-            this.txtGhiChu.Size = new System.Drawing.Size(260, 30);
+            this.txtGhiChu.Size = new System.Drawing.Size(245, 30);
             this.txtGhiChu.TabIndex = 15;
             // 
             // pnlButtons
@@ -412,6 +416,22 @@ namespace beauty_store.ViewQuanLiKho
             this.lblTongTien.TabIndex = 4;
             this.lblTongTien.Text = "Tổng giá trị nhập: 0 VNĐ";
             // 
+            // label1
+            // 
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.label1.Location = new System.Drawing.Point(742, 110);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(118, 23);
+            this.label1.TabIndex = 16;
+            this.label1.Text = "Loại Hàng:";
+            // 
+            // cbLoaiHang
+            // 
+            this.cbLoaiHang.Location = new System.Drawing.Point(866, 110);
+            this.cbLoaiHang.Name = "cbLoaiHang";
+            this.cbLoaiHang.Size = new System.Drawing.Size(157, 31);
+            this.cbLoaiHang.TabIndex = 17;
+            // 
             // formNhapHang
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
@@ -449,5 +469,7 @@ namespace beauty_store.ViewQuanLiKho
         private DataGridViewTextBoxColumn NgayNhap;
         private DataGridViewTextBoxColumn HSD;
         private DataGridViewTextBoxColumn GhiChu;
+        private ComboBox cbLoaiHang;
+        private Label label1;
     }
 }

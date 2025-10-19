@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using beauty_store.model;
-
+using beauty_store.ViewQuanLiNguoiDung;
 namespace beauty_store.ViewQuanLiKho
 {
     public partial class formTrangChu : Form
@@ -43,6 +43,13 @@ namespace beauty_store.ViewQuanLiKho
         {
             formCanhBaoHetHang frm = new formCanhBaoHetHang();
             frm.ShowDialog();
+        }
+
+        private void guna2ImageButton1_Click(object sender, EventArgs e)
+        {
+            this.Close();
+            DangNhap dangNhap = new DangNhap();
+            dangNhap.ShowDialog();
         }
     }
 }

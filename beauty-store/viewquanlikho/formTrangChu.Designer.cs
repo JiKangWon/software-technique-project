@@ -15,6 +15,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(formTrangChu));
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pnlMain = new System.Windows.Forms.Panel();
@@ -22,6 +23,7 @@
             this.btnThongKeKho = new System.Windows.Forms.Button();
             this.btnDieuChinhKho = new System.Windows.Forms.Button();
             this.btnCanhBao = new System.Windows.Forms.Button();
+            this.guna2ImageButton1 = new Guna.UI2.WinForms.Guna2ImageButton();
             this.pnlHeader.SuspendLayout();
             this.pnlMain.SuspendLayout();
             this.SuspendLayout();
@@ -29,6 +31,7 @@
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(152)))), ((int)(((byte)(219)))));
+            this.pnlHeader.Controls.Add(this.guna2ImageButton1);
             this.pnlHeader.Controls.Add(this.lblTitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
@@ -115,6 +118,21 @@
             this.btnCanhBao.UseVisualStyleBackColor = false;
             this.btnCanhBao.Click += new System.EventHandler(this.btnCanhBao_Click_1);
             // 
+            // guna2ImageButton1
+            // 
+            this.guna2ImageButton1.CheckedState.ImageSize = new System.Drawing.Size(64, 64);
+            this.guna2ImageButton1.HoverState.ImageSize = new System.Drawing.Size(64, 64);
+            this.guna2ImageButton1.Image = ((System.Drawing.Image)(resources.GetObject("guna2ImageButton1.Image")));
+            this.guna2ImageButton1.ImageOffset = new System.Drawing.Point(0, 0);
+            this.guna2ImageButton1.ImageRotate = 0F;
+            this.guna2ImageButton1.ImageSize = new System.Drawing.Size(75, 75);
+            this.guna2ImageButton1.Location = new System.Drawing.Point(992, 3);
+            this.guna2ImageButton1.Name = "guna2ImageButton1";
+            this.guna2ImageButton1.PressedState.ImageSize = new System.Drawing.Size(64, 64);
+            this.guna2ImageButton1.Size = new System.Drawing.Size(76, 71);
+            this.guna2ImageButton1.TabIndex = 12;
+            this.guna2ImageButton1.Click += new System.EventHandler(this.guna2ImageButton1_Click);
+            // 
             // formTrangChu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
@@ -143,5 +161,6 @@
         private System.Windows.Forms.Button btnThongKeKho;
         private System.Windows.Forms.Button btnDieuChinhKho;
         private System.Windows.Forms.Button btnCanhBao;
+        private Guna.UI2.WinForms.Guna2ImageButton guna2ImageButton1;
     }
 }
